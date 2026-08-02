@@ -1,0 +1,10 @@
+.page { display: flex; flex-direction: column; height: 100dvh; background: radial-gradient(ellipse at center, #1a7a3a 0%, #0a2a10 100%); color: #fff; }
+.scroll { flex: 1; overflow-y: auto; padding: 20px 16px; }
+.header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.backBtn { background: rgba(255,255,255,0.08); border: none; border-radius: 10px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; color: #fff; cursor: pointer; }
+.title { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: #ffd700; margin: 0; }
+.rules { display: flex; flex-direction: column; gap: 12px; }
+.rule { display: flex; gap: 14px; background: rgba(255,255,255,0.04); border-radius: 12px; padding: 16px; }
+.ruleIcon { font-size: 28px; flex-shrink: 0; }
+.ruleTitle { font-size: 16px; font-weight: 600; margin: 0 0 4px; color: #ffd700; }
+.ruleText { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.5; margin: 0; }

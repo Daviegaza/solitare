@@ -1,0 +1,46 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  background: radial-gradient(ellipse at center, #1a7a3a 0%, #0a2a10 100%);
+  color: #ffffff;
+}
+.scroll { flex: 1; overflow-y: auto; padding: 20px 16px 100px; }
+.header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.backBtn {
+  background: rgba(255,255,255,0.08); border: none; border-radius: 10px;
+  width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
+  color: #fff; cursor: pointer;
+}
+.title { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: #ffd700; margin: 0; }
+.todayCard {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(200,168,78,0.3);
+  border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px;
+  margin-bottom: 24px;
+}
+.todayHeader { display: flex; align-items: center; gap: 8px; font-size: 13px; color: rgba(255,255,255,0.6); }
+.challengeTitle { font-size: 20px; font-weight: 700; color: #ffd700; margin: 0; }
+.challengeDesc { font-size: 13px; color: rgba(255,255,255,0.6); margin: 0; }
+.challengeDetails { display: flex; gap: 16px; }
+.detail { font-size: 12px; color: rgba(255,255,255,0.5); }
+.detail strong { color: rgba(255,255,255,0.8); }
+.rewardPreview { display: flex; gap: 12px; font-size: 13px; font-weight: 500; }
+.playBtn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  background: linear-gradient(135deg, #c8a84e, #ffd700); color: #1a1a1a;
+  border: none; border-radius: 12px; padding: 14px; font-size: 16px;
+  font-weight: 600; cursor: pointer; margin-top: 4px;
+}
+.playBtn:active { opacity: 0.8; }
+.countdown { font-size: 12px; color: rgba(255,255,255,0.4); text-align: center; }
+.countdown strong { color: rgba(255,255,255,0.6); font-variant-numeric: tabular-nums; }
+.section { margin-bottom: 20px; }
+.sectionTitle { font-size: 15px; font-weight: 600; color: rgba(255,255,255,0.8); margin: 0 0 12px; }
+.calendar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.calDay {
+  aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+  border-radius: 8px; font-size: 13px; background: rgba(255,255,255,0.04);
+  color: rgba(255,255,255,0.4);
+}
+.calToday { background: rgba(255,215,0,0.2); color: #ffd700; font-weight: 700; }
+.calPast { color: #4ade80; }

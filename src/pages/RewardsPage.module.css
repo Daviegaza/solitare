@@ -1,0 +1,23 @@
+.page { display: flex; flex-direction: column; height: 100dvh; background: radial-gradient(ellipse at center, #1a7a3a 0%, #0a2a10 100%); color: #fff; }
+.scroll { flex: 1; overflow-y: auto; padding: 20px 16px 100px; }
+.title { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: #ffd700; text-align: center; margin: 0; }
+.subtitle { font-size: 13px; color: rgba(255,255,255,0.5); text-align: center; margin: 4px 0 20px; }
+.rewardGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; max-width: 400px; margin: 0 auto; }
+.rewardGrid > :first-child { grid-column: 1 / -1; }
+.rewardCard {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px; padding: 16px 12px; text-align: center;
+}
+.current { border-color: rgba(255,215,0,0.4); background: rgba(255,215,0,0.06); }
+.claimed { opacity: 0.4; }
+.day { font-size: 14px; font-weight: 600; }
+.rewardContent { font-size: 13px; display: flex; flex-direction: column; gap: 2px; }
+.claimBtn {
+  background: linear-gradient(135deg, #c8a84e, #ffd700); color: #1a1a1a;
+  border: none; border-radius: 8px; padding: 6px 20px; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.claimBtn:active { opacity: 0.8; }
+.checkIcon { color: #4ade80; }
+.locked { font-size: 16px; opacity: 0.5; }
+.comeBackMsg { text-align: center; font-size: 13px; color: rgba(255,255,255,0.4); margin-top: 24px; }

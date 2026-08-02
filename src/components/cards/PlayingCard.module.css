@@ -1,0 +1,126 @@
+.card {
+  border-radius: 6px;
+  user-select: none;
+  touch-action: manipulation;
+  cursor: pointer;
+  position: relative;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+  flex-shrink: 0;
+}
+
+.faceUp {
+  background: #ffffff;
+  border: 1.5px solid #d0d0d0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.faceDown {
+  background: linear-gradient(135deg, #1a3a6a 0%, #0d2040 100%);
+  border: 1.5px solid #2a4a8a;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.selected {
+  box-shadow: 0 0 0 2.5px #ffd700, 0 0 12px rgba(255, 215, 0, 0.4) !important;
+  transform: translateY(-4px);
+}
+
+.hinted {
+  box-shadow: 0 0 0 2.5px #00ff88, 0 0 12px rgba(0, 255, 136, 0.3) !important;
+  animation: hintPulse 1.5s ease-in-out infinite;
+}
+
+.disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.red {
+  color: #dc2626;
+}
+
+.black {
+  color: #1a1a1a;
+}
+
+.cardContent {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 3px 5px;
+}
+
+.rankTop {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: clamp(10px, 2.5vw, 15px);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.suitTop {
+  font-size: clamp(8px, 2vw, 12px);
+}
+
+.centerSuit {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.largeSuit {
+  font-size: clamp(16px, 5vw, 32px);
+  opacity: 0.6;
+}
+
+.rankBottom {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: clamp(10px, 2.5vw, 15px);
+  font-weight: 700;
+  line-height: 1;
+  transform: rotate(180deg);
+}
+
+.suitBottom {
+  font-size: clamp(8px, 2vw, 12px);
+}
+
+.cardBack {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  border-radius: 5px;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 2px,
+    rgba(255, 255, 255, 0.03) 2px,
+    rgba(255, 255, 255, 0.03) 4px
+  );
+}
+
+.cardBackPattern {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.cardBackSymbol {
+  font-size: clamp(8px, 2vw, 14px);
+  color: rgba(255, 255, 255, 0.3);
+}
+
+@keyframes hintPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 2.5px #00ff88, 0 0 12px rgba(0, 255, 136, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 0 3px #00ff88, 0 0 20px rgba(0, 255, 136, 0.5);
+  }
+}

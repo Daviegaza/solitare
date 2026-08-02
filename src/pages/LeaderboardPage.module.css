@@ -1,0 +1,24 @@
+.page { display: flex; flex-direction: column; height: 100dvh; background: radial-gradient(ellipse at center, #1a7a3a 0%, #0a2a10 100%); color: #fff; }
+.scroll { flex: 1; overflow-y: auto; padding: 20px 16px 100px; }
+.header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.backBtn { background: rgba(255,255,255,0.08); border: none; border-radius: 10px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; color: #fff; cursor: pointer; }
+.title { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: #ffd700; margin: 0; }
+.podium { display: flex; justify-content: center; align-items: flex-end; gap: 12px; margin-bottom: 24px; padding-top: 20px; }
+.podiumSpot { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.first { order: 1; }
+.podiumSpot:nth-child(1) { order: 0; }
+.podiumSpot:nth-child(3) { order: 2; }
+.podiumAvatar { font-size: 36px; }
+.first .podiumAvatar { font-size: 48px; }
+.podiumName { font-size: 13px; font-weight: 600; }
+.first .podiumName { font-size: 15px; color: #ffd700; }
+.podiumScore { font-size: 12px; color: rgba(255,255,255,0.6); }
+.podiumRank { font-size: 11px; color: #ffd700; font-weight: 700; background: rgba(255,215,0,0.15); padding: 2px 8px; border-radius: 6px; }
+.rankings { display: flex; flex-direction: column; gap: 6px; }
+.rankRow { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.03); border-radius: 10px; padding: 10px 12px; }
+.rankNum { font-size: 12px; color: rgba(255,255,255,0.4); width: 28px; }
+.rankAvatar { font-size: 24px; }
+.rankInfo { flex: 1; }
+.rankName { font-size: 13px; font-weight: 500; display: block; }
+.rankCountry { font-size: 10px; color: rgba(255,255,255,0.4); }
+.rankScore { display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }

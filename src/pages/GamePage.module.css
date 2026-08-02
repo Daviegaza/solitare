@@ -1,0 +1,29 @@
+.gamePage {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  width: 100vw;
+  overflow: hidden;
+  background: var(--table-felt, radial-gradient(ellipse at center, #1a7a3a 0%, #0d3d1a 100%));
+  background-color: var(--table-bg, #1a5c2a);
+}
+
+.autoCompleteOverlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 500;
+  pointer-events: none;
+}
+
+.autoCompleteText {
+  color: #ffd700;
+  font-size: 18px;
+  font-weight: 600;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 8px 20px;
+  border-radius: 20px;
+}

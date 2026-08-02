@@ -1,0 +1,19 @@
+.page { display: flex; flex-direction: column; height: 100dvh; background: radial-gradient(ellipse at center, #1a7a3a 0%, #0a2a10 100%); color: #fff; }
+.scroll { flex: 1; overflow-y: auto; padding: 20px 16px 100px; }
+.header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.backBtn { background: rgba(255,255,255,0.08); border: none; border-radius: 10px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; color: #fff; cursor: pointer; }
+.title { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: #ffd700; margin: 0; }
+.grid { display: flex; flex-direction: column; gap: 10px; }
+.card { display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 12px; }
+.equipped { border-color: rgba(255,215,0,0.4); }
+.preview { width: 64px; height: 44px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.previewChip { font-size: 8px; padding: 2px 6px; border-radius: 4px; font-weight: 600; }
+.info { flex: 1; }
+.themeName { font-size: 14px; font-weight: 600; display: block; }
+.themeDesc { font-size: 11px; color: rgba(255,255,255,0.5); }
+.actionBtn {
+  background: rgba(255,255,255,0.1); border: none; border-radius: 8px; padding: 6px 14px;
+  color: #fff; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;
+}
+.actionBtn:disabled { opacity: 0.3; cursor: not-allowed; }
+.equippedBtn { background: #4ade80; color: #1a1a1a; }
