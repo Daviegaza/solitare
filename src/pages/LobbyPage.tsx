@@ -1,159 +1,252 @@
 import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Play, Calendar, Zap, Map, TrendingUp } from 'lucide-react';
-import { usePlayerStore, useGameStore } from '@/store';
+import {
+  CalendarDays,
+  ChevronRight,
+  Coins,
+  Crown,
+  Flame,
+  Gem,
+  Gift,
+  Plus,
+  Settings,
+  Sparkles,
+  Timer,
+  Trophy,
+} from 'lucide-react';
+import { useGameStore, usePlayerStore } from '@/store';
 import { useRewardStore } from '@/store/rewardStore';
 import { hasSavedGame } from '@/engine/persistence/storage';
+import type { DrawMode, GameMode } from '@/types';
 import { BottomNav } from '@/components/common/BottomNav';
 import styles from './LobbyPage.module.css';
 
+const WEEKDAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+const MILESTONES = [5, 10, 15, 20];
+
+type ModeCard = {
+  id: string;
+  title: string;
+  subtitle: string;
+  tone: 'blue' | 'plum' | 'crimson' | 'amber';
+  badge?: string;
+  action: () => void;
+};
+
 export const LobbyPage: React.FC = () => {
   const navigate = useNavigate();
-  const profile = usePlayerStore((s) => s.profile);
-  const stats = usePlayerStore((s) => s.stats);
+  const profile = usePlayerStore((state) => state.profile);
+  const stats = usePlayerStore((state) => state.stats);
   const rewardStore = useRewardStore();
-  const loadSavedGame = useGameStore((s) => s.loadSavedGame);
-
+  const loadSavedGame = useGameStore((state) => state.loadSavedGame);
+  const startNewGame = useGameStore((state) => state.startNewGame);
   const savedGameAvailable = hasSavedGame();
 
-  // Check daily reward on mount
   useEffect(() => {
-    if (rewardStore.canClaim()) {
-      const reward = rewardStore.claimToday();
-      if (reward) {
-        if (reward.reward.coins) usePlayerStore.getState().addCoins(reward.reward.coins);
-        if (reward.reward.gems) usePlayerStore.getState().addGems(reward.reward.gems);
-      }
-    }
+    if (!rewardStore.canClaim()) return;
+    const reward = rewardStore.claimToday();
+    if (reward?.reward.coins) usePlayerStore.getState().addCoins(reward.reward.coins);
+    if (reward?.reward.gems) usePlayerStore.getState().addGems(reward.reward.gems);
   }, []);
 
-  const handleNewGame = (drawMode: 'draw-one' | 'draw-three') => {
-    const store = useGameStore.getState();
-    const mode = drawMode === 'draw-one' ? 'classic-draw-one' : 'classic-draw-three';
-    store.startNewGame(mode, drawMode);
+  const launchGame = (mode: GameMode, drawMode: DrawMode) => {
+    startNewGame(mode, drawMode);
     navigate('/game');
   };
 
   const handleContinue = () => {
-    if (loadSavedGame()) {
-      navigate('/game');
-    }
+    if (loadSavedGame()) navigate('/game');
   };
 
-  const xpPercent = profile.level < 50
-    ? Math.min(100, Math.floor((profile.xp / (100 * profile.level * (1 + (profile.level - 1) * 0.15))) * 100))
-    : 100;
+  const xpGoal = Math.floor(100 * profile.level * (1 + (profile.level - 1) * 0.15));
+  const xpPercent = profile.level >= 50 ? 100 : Math.min(100, (profile.xp / xpGoal) * 100);
+  const claimedDays = rewardStore.rewards.filter((reward) => reward.claimed).length;
+  const winsTowardChest = Math.min(stats.gamesWon, 20);
+  const challengeProgress = (winsTowardChest / 20) * 100;
+
+  const modes: ModeCard[] = [
+    {
+      id: 'draw-one',
+      title: 'Draw 1',
+      subtitle: 'Classic & relaxed',
+      tone: 'blue',
+      action: () => launchGame('classic-draw-one', 'draw-one'),
+    },
+    {
+      id: 'draw-three',
+      title: 'Draw 3',
+      subtitle: 'A sharper challenge',
+      tone: 'plum',
+      badge: 'PRO',
+      action: () => launchGame('classic-draw-three', 'draw-three'),
+    },
+    {
+      id: 'time-trial',
+      title: 'Time Trial',
+      subtitle: 'Play against the clock',
+      tone: 'crimson',
+      action: () => launchGame('time-trial', 'draw-one'),
+    },
+    {
+      id: 'daily',
+      title: 'Daily',
+      subtitle: 'A fresh deal every day',
+      tone: 'amber',
+      badge: 'TODAY',
+      action: () => navigate('/daily-challenge'),
+    },
+  ];
 
   return (
     <div className={styles.lobby}>
-      <div className={styles.scrollArea}>
-        {/* Header */}
-        <div className={styles.header}>
-          <div className={styles.playerInfo}>
-            <span className={styles.avatar}>{profile.avatar}</span>
-            <div>
-              <h2 className={styles.playerName}>{profile.name}</h2>
-              <div className={styles.levelRow}>
-                <span className={styles.level}>Lvl {profile.level}</span>
-                <div className={styles.xpBar}>
-                  <div className={styles.xpFill} style={{ width: `${xpPercent}%` }} />
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className={styles.currencyRow}>
-            <span className={styles.currency}>🪙 {profile.coins.toLocaleString()}</span>
-            <span className={styles.currency}>💎 {profile.gems}</span>
-          </div>
-        </div>
-
-        {/* Continue Game */}
-        {savedGameAvailable && (
-          <motion.button
-            className={styles.continueBtn}
-            onClick={handleContinue}
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-          >
-            <Play size={18} />
-            <span>Continue Game</span>
-          </motion.button>
-        )}
-
-        {/* Quick Play */}
-        <div className={styles.section}>
-          <h3 className={styles.sectionTitle}>Quick Play</h3>
-          <div className={styles.quickPlayGrid}>
-            <button className={styles.quickPlayCard} onClick={() => handleNewGame('draw-one')}>
-              <span className={styles.qpIcon}>📖</span>
-              <span className={styles.qpTitle}>Draw One</span>
-              <span className={styles.qpSub}>Classic • Easy</span>
-            </button>
-            <button className={styles.quickPlayCard} onClick={() => handleNewGame('draw-three')}>
-              <span className={styles.qpIcon}>📚</span>
-              <span className={styles.qpTitle}>Draw Three</span>
-              <span className={styles.qpSub}>Classic • Hard</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Game Modes */}
-        <div className={styles.section}>
-          <h3 className={styles.sectionTitle}>Game Modes</h3>
-          <div className={styles.modeList}>
-            <button className={styles.modeCard} onClick={() => navigate('/daily-challenge')}>
-              <Calendar size={22} />
-              <div className={styles.modeInfo}>
-                <span className={styles.modeName}>Daily Challenge</span>
-                <span className={styles.modeDesc}>New puzzle every day</span>
-              </div>
-              {stats.dailyChallengesCompleted > 0 && (
-                <span className={styles.modeStat}>✓ Today</span>
-              )}
-            </button>
-            <button className={styles.modeCard} onClick={() => navigate('/game')}>
-              <Zap size={22} />
-              <div className={styles.modeInfo}>
-                <span className={styles.modeName}>Time Trial</span>
-                <span className={styles.modeDesc}>Race against the clock</span>
-              </div>
-            </button>
-            <button className={styles.modeCard} onClick={() => navigate('/journey')}>
-              <Map size={22} />
-              <div className={styles.modeInfo}>
-                <span className={styles.modeName}>Journey</span>
-                <span className={styles.modeDesc}>Level-based adventure</span>
-              </div>
-            </button>
-          </div>
-        </div>
-
-        {/* Stats Preview */}
-        <div className={styles.section}>
-          <h3 className={styles.sectionTitle}>Your Stats</h3>
-          <div className={styles.statsGrid}>
-            <div className={styles.statItem}>
-              <span className={styles.statVal}>{stats.gamesWon}</span>
-              <span className={styles.statLbl}>Wins</span>
-            </div>
-            <div className={styles.statItem}>
-              <span className={styles.statVal}>{stats.winRate}%</span>
-              <span className={styles.statLbl}>Win Rate</span>
-            </div>
-            <div className={styles.statItem}>
-              <span className={styles.statVal}>{stats.bestStreak}</span>
-              <span className={styles.statLbl}>Best Streak</span>
-            </div>
-          </div>
-
-          <button className={styles.viewAllBtn} onClick={() => navigate('/statistics')}>
-            <TrendingUp size={14} />
-            <span>View All Stats</span>
+      <div className={styles.ambientGlow} aria-hidden="true" />
+      <main className={styles.scrollArea}>
+        <header className={styles.header}>
+          <button className={styles.playerInfo} onClick={() => navigate('/profile')} aria-label="Open player profile">
+            <span className={styles.avatar}><Crown size={27} strokeWidth={1.8} /></span>
+            <span className={styles.playerText}>
+              <strong className={styles.playerName}>{profile.name}</strong>
+              <span className={styles.levelRow}>
+                <span>Lv. {profile.level}</span>
+                <span className={styles.xpBar} aria-label={`${Math.round(xpPercent)}% to next level`}>
+                  <span className={styles.xpFill} style={{ width: `${xpPercent}%` }} />
+                </span>
+              </span>
+            </span>
           </button>
-        </div>
-      </div>
 
+          <div className={styles.headerActions}>
+            <div className={styles.currencyPill} aria-label={`${profile.coins} coins`}>
+              <span className={`${styles.currencyIcon} ${styles.coinIcon}`}><Coins size={17} /></span>
+              <strong>{profile.coins.toLocaleString()}</strong>
+              <button aria-label="Get more coins" onClick={() => navigate('/rewards')}><Plus size={16} /></button>
+            </div>
+            <div className={styles.currencyPill} aria-label={`${profile.gems} gems`}>
+              <span className={`${styles.currencyIcon} ${styles.gemIcon}`}><Gem size={17} /></span>
+              <strong>{profile.gems.toLocaleString()}</strong>
+              <button aria-label="Get more gems" onClick={() => navigate('/rewards')}><Plus size={16} /></button>
+            </div>
+            <button className={styles.iconButton} onClick={() => navigate('/settings')} aria-label="Open settings">
+              <Settings size={25} />
+            </button>
+          </div>
+        </header>
+
+        <section className={styles.brand} aria-labelledby="lobby-title">
+          <div className={styles.crownRule} aria-hidden="true">
+            <span />
+            <Crown size={30} />
+            <span />
+          </div>
+          <p>THE ROYAL CARD ROOM</p>
+          <h1 id="lobby-title">SOLITAIRE</h1>
+          <div className={styles.brandSubtitle}><span /> Classic card game <span /></div>
+        </section>
+
+        <motion.section
+          className={styles.featureCard}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+        >
+          <div className={styles.featureVisual} aria-hidden="true">
+            <div className={`${styles.showCard} ${styles.backCard}`}><span>♠</span></div>
+            <div className={`${styles.showCard} ${styles.kingCard}`}>
+              <span className={styles.cornerRank}>K<small>♠</small></span>
+              <Crown size={40} />
+              <span className={styles.royalMonogram}>R</span>
+            </div>
+          </div>
+          <div className={styles.featureCopy}>
+            <span className={styles.eyebrow}><Sparkles size={14} /> Featured table</span>
+            <h2>Classic Solitaire</h2>
+            <p>Draw one card at a time. Clear the table at your own pace.</p>
+            <div className={styles.featureActions}>
+              <button className={styles.playNow} onClick={() => launchGame('classic-draw-one', 'draw-one')}>
+                <span>Play now</span><Crown size={22} />
+              </button>
+              {savedGameAvailable && (
+                <button className={styles.continueButton} onClick={handleContinue}>Continue deal</button>
+              )}
+            </div>
+          </div>
+        </motion.section>
+
+        <section className={styles.modeSection} aria-labelledby="choose-table">
+          <div className={styles.sectionHeading}>
+            <div>
+              <span className={styles.eyebrow}>Choose your table</span>
+              <h2 id="choose-table">Play your way</h2>
+            </div>
+            <button onClick={() => navigate('/modes')}>All modes <ChevronRight size={16} /></button>
+          </div>
+
+          <div className={styles.modeGrid}>
+            {modes.map((mode, index) => (
+              <motion.button
+                key={mode.id}
+                className={`${styles.modeCard} ${styles[mode.tone]}`}
+                onClick={mode.action}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.07 * index }}
+              >
+                {mode.badge && <span className={styles.modeBadge}>{mode.badge}</span>}
+                <span className={styles.miniDeck} aria-hidden="true">
+                  <i /><i /><i className={styles.faceMini}>{mode.id === 'daily' ? <CalendarDays size={22} /> : mode.id === 'time-trial' ? <Timer size={22} /> : 'K'}</i>
+                </span>
+                <strong>{mode.title}</strong>
+                <span>{mode.subtitle}</span>
+                <em>Play <ChevronRight size={14} /></em>
+              </motion.button>
+            ))}
+          </div>
+        </section>
+
+        <section className={styles.progressGrid}>
+          <article className={styles.progressCard}>
+            <div className={styles.progressTitle}>
+              <span><Flame size={20} /> Daily streak</span>
+              <strong>{claimedDays || 1} day{claimedDays === 1 ? '' : 's'}</strong>
+            </div>
+            <div className={styles.weekRow}>
+              {WEEKDAYS.map((day, index) => (
+                <div key={`${day}-${index}`}>
+                  <span>{day}</span>
+                  <i className={index < Math.max(claimedDays, 1) ? styles.dayComplete : ''}>
+                    {index < Math.max(claimedDays, 1) ? '✓' : index + 1}
+                  </i>
+                </div>
+              ))}
+            </div>
+            <div className={styles.cardNote}>
+              <span className={styles.rewardChest}><Gift size={27} /></span>
+              <p><strong>Keep the crown.</strong><br />Return tomorrow for a richer reward.</p>
+            </div>
+          </article>
+
+          <article className={styles.progressCard}>
+            <div className={styles.progressTitle}>
+              <span><Trophy size={20} /> Challenge progress</span>
+              <strong>{winsTowardChest}/20 wins</strong>
+            </div>
+            <div className={styles.trackWrap}>
+              <div className={styles.track}><span style={{ width: `${challengeProgress}%` }} /></div>
+              <div className={styles.milestones}>
+                {MILESTONES.map((milestone) => (
+                  <span key={milestone} className={winsTowardChest >= milestone ? styles.reached : ''}>
+                    <i>{milestone === 20 ? '♛' : '◆'}</i>{milestone}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <button className={styles.challengeButton} onClick={() => navigate('/missions')}>
+              View challenges <ChevronRight size={16} />
+            </button>
+          </article>
+        </section>
+      </main>
       <BottomNav />
     </div>
   );

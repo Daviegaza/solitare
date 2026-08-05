@@ -19,6 +19,9 @@ export const PauseModal: React.FC<Props> = ({
   return (
     <motion.div
       className={styles.overlay}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="pause-title"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -29,7 +32,7 @@ export const PauseModal: React.FC<Props> = ({
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.9, opacity: 0 }}
       >
-        <h2 className={styles.title}>Paused</h2>
+        <h2 className={styles.title} id="pause-title">Table paused</h2>
 
         <div className={styles.actions}>
           <button className={styles.primaryBtn} onClick={onResume}>

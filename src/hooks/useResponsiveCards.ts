@@ -33,13 +33,19 @@ function calculateSizes(): ResponsiveCardSizes {
   const isSmallScreen = vw < 400;
   const isMediumScreen = vw >= 400 && vw < 768;
 
-  // Calculate card width: fit 7 columns with gaps horizontally
-  const maxCardWidth = Math.floor((vw - 32) / 7) - 4; // 32px padding, 4px gap
-  const cardWidth = Math.max(48, Math.min(maxCardWidth, 86));
+  // Keep all seven columns visible while allowing the table to breathe on tablets.
+  const tableWidth = Math.min(vw, 1120);
+  const horizontalPadding = vw < 520 ? 14 : 24;
+  const columnGaps = vw < 520 ? 12 : 54;
+  const availableCardWidth = Math.floor((tableWidth - horizontalPadding - columnGaps) / 7);
+  const cardWidth = Math.max(36, Math.min(availableCardWidth, 104));
+  const cardHeight = Math.floor(cardWidth * 1.43);
 
-  const cardHeight = Math.floor(cardWidth * 1.4);
-  const tableauOverlapFaceDown = Math.max(10, Math.floor(cardHeight * 0.12));
-  const tableauOverlapFaceUp = Math.max(20, Math.floor(cardHeight * 0.22));
+  // Vertical overlap also responds to short screens so controls never cover cards.
+  const estimatedBoardHeight = Math.max(250, vh - (vh < 720 ? 245 : 315));
+  const maximumFaceUpOverlap = Math.floor((estimatedBoardHeight - cardHeight) / 10);
+  const tableauOverlapFaceDown = Math.max(8, Math.min(Math.floor(cardHeight * 0.13), 17));
+  const tableauOverlapFaceUp = Math.max(15, Math.min(Math.floor(cardHeight * 0.25), maximumFaceUpOverlap, 30));
 
   return {
     cardWidth,

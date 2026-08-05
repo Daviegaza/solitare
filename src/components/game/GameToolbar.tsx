@@ -1,22 +1,78 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Undo2, Lightbulb, Pause, Zap, RotateCcw } from 'lucide-react';
-import { useGameStore } from '@/store';
+import {
+  Clock3,
+  Coins,
+  Crown,
+  Gem,
+  Lightbulb,
+  Menu,
+  RotateCcw,
+  Sparkles,
+  Star,
+  Undo2,
+} from 'lucide-react';
+import { useGameStore, usePlayerStore } from '@/store';
 import { useSound } from '@/hooks/useSound';
 import { useHaptics } from '@/hooks/useHaptics';
 import { canAutoComplete } from '@/engine';
 import styles from './GameToolbar.module.css';
 
-interface Props {
+interface HeaderProps {
   time: string;
   onPause: () => void;
+  onQuit: () => void;
+}
+
+interface ControlsProps {
   onNewGame: () => void;
 }
 
-export const GameToolbar: React.FC<Props> = ({ time, onPause, onNewGame }) => {
+const MODE_NAMES: Record<string, string> = {
+  'classic-draw-one': 'Classic Solitaire',
+  'classic-draw-three': 'Draw Three',
+  'daily-challenge': 'Daily Challenge',
+  'time-trial': 'Time Trial',
+  relax: 'Relaxed Solitaire',
+  vegas: 'Vegas Solitaire',
+  journey: 'Royal Journey',
+};
+
+export const GameHeader: React.FC<HeaderProps> = ({ time, onPause, onQuit }) => {
+  const { score, moves, gameMode } = useGameStore();
+  const profile = usePlayerStore((state) => state.profile);
+
+  return (
+    <header className={styles.gameHeader}>
+      <div className={styles.identityRow}>
+        <button className={styles.miniProfile} onClick={onQuit} aria-label="Save game and return to lobby">
+          <span><Crown size={19} /></span>
+          <span className={styles.profileCopy}><strong>{profile.name}</strong><small>Lv. {profile.level}</small></span>
+        </button>
+        <div className={styles.miniCurrencies}>
+          <span><Coins size={15} /> {profile.coins.toLocaleString()}</span>
+          <span><Gem size={15} /> {profile.gems.toLocaleString()}</span>
+          <button onClick={onPause} aria-label="Open game menu"><Menu size={21} /></button>
+        </div>
+      </div>
+
+      <div className={styles.gameTitle}>
+        <span aria-hidden="true" />
+        <div><Crown size={22} /><h1>{MODE_NAMES[gameMode] ?? 'Solitaire Royale'}</h1></div>
+        <span aria-hidden="true" />
+      </div>
+
+      <div className={styles.statsBar} aria-label="Current game statistics">
+        <div><Star size={24} /><span><small>Score</small><strong>{score.toLocaleString()}</strong></span></div>
+        <div><Clock3 size={24} /><span><small>Time</small><strong>{time}</strong></span></div>
+        <div><span className={styles.moveIcon}>↔</span><span><small>Moves</small><strong>{moves}</strong></span></div>
+      </div>
+    </header>
+  );
+};
+
+export const GameControls: React.FC<ControlsProps> = ({ onNewGame }) => {
   const {
-    score,
-    moves,
     tableau,
     foundations,
     stock,
@@ -27,7 +83,6 @@ export const GameToolbar: React.FC<Props> = ({ time, onPause, onNewGame }) => {
     startAutoComplete,
     moveHistory,
   } = useGameStore();
-
   const sound = useSound();
   const haptics = useHaptics();
 
@@ -54,69 +109,22 @@ export const GameToolbar: React.FC<Props> = ({ time, onPause, onNewGame }) => {
   };
 
   return (
-    <div className={styles.toolbar}>
-      <div className={styles.statsGroup}>
-        <div className={styles.statItem}>
-          <span className={styles.statLabel}>Score</span>
-          <span className={styles.statValue}>{score}</span>
-        </div>
-        <div className={styles.statItem}>
-          <span className={styles.statLabel}>Time</span>
-          <span className={styles.statValue}>{time}</span>
-        </div>
-        <div className={styles.statItem}>
-          <span className={styles.statLabel}>Moves</span>
-          <span className={styles.statValue}>{moves}</span>
-        </div>
-      </div>
-
-      <div className={styles.actions}>
-        {showAutoComplete && (
-          <motion.button
-            className={`${styles.actionBtn} ${styles.autoCompleteBtn}`}
-            onClick={handleAutoComplete}
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            aria-label="Auto-complete"
-          >
-            <Zap size={18} />
-          </motion.button>
-        )}
-
-        <button
-          className={`${styles.actionBtn} ${!canHint ? styles.disabled : ''}`}
-          onClick={handleHint}
-          disabled={!canHint}
-          aria-label="Hint"
-        >
-          <Lightbulb size={18} />
+    <div className={styles.controlDock} aria-label="Game controls">
+      <button onClick={handleUndo} disabled={!canUndo}>
+        <span><Undo2 size={28} /></span><strong>Undo</strong><small>{canUndo ? 'Last move' : 'No moves yet'}</small>
+      </button>
+      {showAutoComplete ? (
+        <motion.button className={styles.primaryControl} onClick={handleAutoComplete} initial={{ scale: .94 }} animate={{ scale: 1 }}>
+          <span><Sparkles size={29} /></span><strong>Finish</strong><small>Auto-complete</small>
+        </motion.button>
+      ) : (
+        <button className={styles.primaryControl} onClick={handleHint} disabled={!canHint}>
+          <span><Lightbulb size={29} /></span><strong>Hint</strong><small>Find a move</small>
         </button>
-
-        <button
-          className={`${styles.actionBtn} ${!canUndo ? styles.disabled : ''}`}
-          onClick={handleUndo}
-          disabled={!canUndo}
-          aria-label="Undo"
-        >
-          <Undo2 size={18} />
-        </button>
-
-        <button
-          className={styles.actionBtn}
-          onClick={onNewGame}
-          aria-label="New game"
-        >
-          <RotateCcw size={18} />
-        </button>
-
-        <button
-          className={`${styles.actionBtn} ${styles.pauseBtn}`}
-          onClick={onPause}
-          aria-label="Pause"
-        >
-          <Pause size={18} />
-        </button>
-      </div>
+      )}
+      <button onClick={onNewGame}>
+        <span><RotateCcw size={28} /></span><strong>New deal</strong><small>Start fresh</small>
+      </button>
     </div>
   );
 };

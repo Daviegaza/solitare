@@ -1,137 +1,121 @@
 .board {
+  position: relative;
+  z-index: 2;
   display: flex;
-  flex-direction: column;
   flex: 1;
   min-height: 0;
-  padding: 8px 12px;
-  gap: 10px;
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  padding: clamp(10px, 2vh, 20px) 12px 4px;
+  flex-direction: column;
+  gap: clamp(13px, 2.4vh, 25px);
   user-select: none;
-  -webkit-user-select: none;
 }
 
-.topRow {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 8px;
-}
-
-.stockWasteRow {
-  display: flex;
-  gap: 6px;
-  min-width: 0;
-}
-
-.foundationRow {
-  display: flex;
-  gap: 6px;
-  min-width: 0;
-}
-
+.topRow,
+.stockWasteRow,
+.foundationRow,
 .tableauRow {
   display: flex;
-  flex: 1;
-  min-height: 0;
-  gap: 4px;
-  justify-content: center;
+  align-items: flex-start;
 }
 
-.tableauColumn {
-  flex: 1;
-  min-width: 0;
-  position: relative;
-  border-radius: 6px;
-  transition: background 0.2s ease;
-}
-
-.validTarget {
-  background: rgba(0, 255, 136, 0.08);
-}
-
-.columnCards {
-  position: relative;
-}
+.topRow { justify-content: space-between; gap: 12px; }
+.stockWasteRow,
+.foundationRow { gap: clamp(5px, 1vw, 12px); }
+.tableauRow { flex: 1; min-height: 0; justify-content: space-between; gap: clamp(3px, .75vw, 10px); }
 
 .pile {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   position: relative;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: start center;
+  border-radius: 9px;
   cursor: pointer;
+  outline: none;
 }
 
-.pileLabel {
-  font-size: 9px;
-  color: rgba(255, 255, 255, 0.5);
-  margin-top: 3px;
-  text-align: center;
-}
+.pile:focus-visible,
+.emptyColumn:focus-visible { box-shadow: 0 0 0 3px #ffdc6d, 0 0 0 6px rgba(0,0,0,.45); }
+.stockCards { position: relative; }
 
-.stockCards {
-  position: relative;
+.stockCards::before,
+.stockCards::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid #dccfaf;
+  border-radius: 7px;
+  background: #092f51;
 }
-
-.stockCardWrapper {
-  /* positioned absolutely */
-}
-
-.wasteCards {
-  position: relative;
-  display: flex;
-}
+.stockCards::before { transform: translate(-3px, 3px); }
+.stockCards::after { transform: translate(-1.5px, 1.5px); }
+.stockCards > * { position: relative; z-index: 2; }
 
 .emptyStock,
 .emptyWaste,
 .emptyFoundation,
 .emptyColumn {
-  border-radius: 6px;
-  border: 2px dashed rgba(255, 255, 255, 0.15);
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.03);
+  color: rgba(236, 201, 105, .35);
+  border: 1.5px solid rgba(222, 169, 64, .78);
+  border-radius: 9px;
+  background: rgba(0, 41, 31, .36);
+  box-shadow: inset 0 0 18px rgba(0,0,0,.14);
 }
+
+.emptyStock { font-size: clamp(1.1rem, 3vw, 1.8rem); }
+.emptyWaste { border-style: dashed; border-color: rgba(213, 184, 116, .22); }
+.emptyFoundation { flex-direction: column; font-family: Georgia, serif; line-height: .78; }
+.emptyFoundation strong { font-size: clamp(1.05rem, 2.5vw, 1.8rem); font-weight: 500; }
+.emptyFoundation span { font-size: clamp(.85rem, 2vw, 1.35rem); }
+.redSuit { color: rgba(204, 78, 54, .6); }
+
+.tableauColumn {
+  position: relative;
+  min-width: 0;
+  flex: 1;
+  border-radius: 9px;
+  transition: background .2s ease, box-shadow .2s ease;
+}
+.validTarget { background: rgba(116, 237, 91, .1); box-shadow: 0 0 0 1px rgba(146, 255, 105, .3); }
+.columnCards { position: relative; }
+.tableauCard { position: absolute; left: 50%; transform: translateX(-50%); }
 
 .emptyColumn {
-  border: 2px dashed rgba(255, 255, 255, 0.1);
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: clamp(1.15rem, 3vw, 2rem);
+  cursor: pointer;
 }
 
-.emptyIcon {
-  font-size: clamp(12px, 3vw, 20px);
-  opacity: 0.3;
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
-.suitPlaceholder {
-  font-size: clamp(14px, 3.5vw, 24px);
-  opacity: 0.2;
+@media (max-width: 520px) {
+  .board { padding: 8px 7px 3px; gap: 11px; }
+  .topRow { gap: 5px; }
+  .stockWasteRow,
+  .foundationRow { gap: 4px; }
+  .tableauRow { gap: 2px; }
 }
 
-@media (max-width: 400px) {
-  .board {
-    padding: 4px 6px;
-    gap: 6px;
-  }
-
-  .topRow {
-    gap: 4px;
-  }
-
-  .stockWasteRow {
-    gap: 3px;
-  }
-
-  .foundationRow {
-    gap: 3px;
-  }
-
-  .tableauRow {
-    gap: 2px;
-  }
+@media (max-height: 720px) {
+  .board { padding-top: 7px; gap: 8px; }
 }
 
 @media (orientation: landscape) {
-  .board {
-    padding: 4px 8px;
-    gap: 4px;
-  }
+  .board { padding-top: 5px; gap: 6px; }
 }
