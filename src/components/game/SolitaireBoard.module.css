@@ -104,12 +104,12 @@
   border: 0;
 }
 
-@media (max-width: 520px) {
-  .board { padding: 8px 7px 3px; gap: 11px; }
-  .topRow { gap: 5px; }
+@media (max-width: 600px) {
+  .board { padding: 6px 5px 2px; gap: 8px; }
+  .topRow { gap: 4px; }
   .stockWasteRow,
-  .foundationRow { gap: 4px; }
-  .tableauRow { gap: 2px; }
+  .foundationRow { gap: 2px; }
+  .tableauRow { gap: 1px; }
 }
 
 @media (max-height: 720px) {

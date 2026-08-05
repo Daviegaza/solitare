@@ -480,32 +480,64 @@
 }
 
 @media (max-width: 480px) {
+  .scrollArea { padding: max(10px, env(safe-area-inset-top)) 10px calc(82px + env(safe-area-inset-bottom)); }
   .header { align-items: center; gap: 8px; }
-  .avatar { width: 48px; height: 48px; }
-  .playerName { max-width: 86px; font-size: .98rem; }
-  .xpBar { width: 56px; }
+  .avatar { width: 43px; height: 43px; }
+  .avatar svg { width: 21px; }
+  .playerInfo { gap: 8px; }
+  .playerName { max-width: 82px; font-size: .9rem; }
+  .levelRow { gap: 5px; font-size: .65rem; }
+  .xpBar { width: 48px; height: 6px; }
   .headerActions { gap: 3px; }
-  .currencyPill { padding-left: 8px; }
+  .currencyPill { height: 34px; padding-left: 8px; }
+  .currencyPill button { min-width: 27px; min-height: 27px; }
   .currencyPill:nth-child(2) { display: none; }
-  .brand { margin-top: 27px; }
-  .brand h1 { font-size: clamp(2.7rem, 15vw, 4rem); }
-  .brandSubtitle { font-size: .58rem; letter-spacing: .18em; }
-  .brandSubtitle span { width: 24px; }
-  .featureCard { grid-template-columns: 1fr; }
-  .featureVisual { min-height: 205px; }
-  .showCard { width: 116px; }
-  .featureCopy { padding: 4px 22px 28px; text-align: center; }
-  .featureCopy .eyebrow { justify-content: center; }
-  .featureCopy p { margin-inline: auto; }
-  .featureActions { justify-content: center; }
-  .modeCard { min-height: 235px; padding-inline: 10px; }
-  .miniDeck { transform: scale(.86); margin: -1px 0 -8px; }
-  .modeCard > strong { font-size: 1.06rem; }
+  .iconButton { width: 34px; height: 34px; }
+  .brand { margin: 17px 0 14px; }
+  .brand p { display: none; }
+  .crownRule { gap: 8px; }
+  .crownRule svg { width: 22px; }
+  .crownRule span { width: 44px; }
+  .brand h1 { margin-top: -1px; font-size: clamp(2.35rem, 12.5vw, 3.2rem); }
+  .brandSubtitle { font-size: .5rem; letter-spacing: .14em; }
+  .brandSubtitle span { width: 18px; }
+  .featureCard { grid-template-columns: .82fr 1.18fr; min-height: 214px; border-radius: 18px; }
+  .featureVisual { min-height: 214px; }
+  .showCard { width: clamp(86px, 25vw, 102px); border-width: 3px; border-radius: 10px; }
+  .backCard { font-size: 3.2rem; outline-offset: -6px; }
+  .cornerRank { top: 7px; left: 8px; font-size: 1.35rem; }
+  .cornerRank small { font-size: .72rem; }
+  .kingCard > svg { width: 28px; }
+  .royalMonogram { bottom: 15px; font-size: 2.8rem; }
+  .featureCopy { padding: 17px 12px 17px 3px; text-align: left; }
+  .featureCopy .eyebrow { display: none; }
+  .featureCopy h2 { margin: 0 0 7px; font-size: clamp(1.08rem, 5vw, 1.35rem); }
+  .featureCopy p { font-size: .7rem; line-height: 1.45; }
+  .featureActions { justify-content: flex-start; margin-top: 13px; }
+  .playNow { min-height: 43px; padding-inline: 13px; gap: 7px; border-radius: 11px; box-shadow: inset 0 1px 0 #a1ef6f, 0 5px 0 #074e15, 0 10px 17px rgba(0,0,0,.3); font-size: .72rem; }
+  .playNow svg { width: 18px; }
+  .continueButton { display: none; }
+  .modeSection { margin-top: 24px; }
+  .sectionHeading { margin-bottom: 11px; }
+  .sectionHeading h2 { font-size: 1.25rem; }
+  .modeGrid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(145px, 43vw); gap: 10px; margin-inline: -10px; padding: 0 10px 8px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .modeGrid::-webkit-scrollbar { display: none; }
+  .modeCard { min-height: 208px; padding: 14px 9px 10px; border-radius: 17px; scroll-snap-align: start; }
+  .miniDeck { transform: scale(.76); margin: -10px 0 -17px; }
+  .modeCard > strong { font-size: .98rem; }
+  .modeCard > span:not(.miniDeck):not(.modeBadge) { font-size: .68rem; }
+  .modeCard > em { min-height: 34px; margin-top: 6px; font-size: .68rem; }
+  .progressGrid { gap: 11px; margin-top: 8px; }
+  .progressCard { padding: 16px 14px; border-radius: 17px; }
   .progressTitle { align-items: flex-start; }
+  .progressTitle > span { font-size: .78rem; }
+  .weekRow { gap: 2px; margin-block: 14px; }
+  .weekRow i { width: 26px; height: 26px; }
 }
 
 @media (max-width: 350px) {
   .currencyPill { display: none; }
-  .modeGrid { gap: 9px; }
-  .modeCard { min-height: 220px; }
+  .featureCard { grid-template-columns: .78fr 1.22fr; }
+  .showCard { width: 82px; }
+  .modeGrid { grid-auto-columns: 150px; }
 }

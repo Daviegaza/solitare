@@ -57,7 +57,12 @@
 .label { font-family: var(--font-display); font-size: .72rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
 
 @media (max-width: 480px) {
-  .nav { width: calc(100% - 16px); bottom: max(6px, env(safe-area-inset-bottom)); min-height: 66px; border-radius: 20px; }
-  .navItem { min-height: 66px; }
-  .label { font-size: .61rem; }
+  .nav { width: calc(100% - 10px); bottom: max(4px, env(safe-area-inset-bottom)); min-height: 58px; border-radius: 17px; }
+  .navItem { min-height: 58px; gap: 2px; }
+  .iconWrapper svg { width: 21px; height: 21px; }
+  .label { font-size: .56rem; }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .nav { display: none; }
 }

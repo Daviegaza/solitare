@@ -35,8 +35,8 @@ function calculateSizes(): ResponsiveCardSizes {
 
   // Keep all seven columns visible while allowing the table to breathe on tablets.
   const tableWidth = Math.min(vw, 1120);
-  const horizontalPadding = vw < 520 ? 14 : 24;
-  const columnGaps = vw < 520 ? 12 : 54;
+  const horizontalPadding = vw < 600 ? 10 : 24;
+  const columnGaps = vw < 600 ? 6 : 54;
   const availableCardWidth = Math.floor((tableWidth - horizontalPadding - columnGaps) / 7);
   const cardWidth = Math.max(36, Math.min(availableCardWidth, 104));
   const cardHeight = Math.floor(cardWidth * 1.43);
