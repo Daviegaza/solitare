@@ -66,6 +66,7 @@ export const GamePage: React.FC = () => {
     <div className={styles.gamePage}>
       <div className={styles.tableGlow} aria-hidden="true" />
       <GameHeader time={timer.formatted} onPause={handlePause} onQuit={handleQuit} />
+      <p className={styles.moveGuide}>Tap a card, then tap its destination <span>·</span> Double-tap to send it home</p>
       <SolitaireBoard />
       <GameControls onNewGame={handleRestart} />
       <BottomNav />

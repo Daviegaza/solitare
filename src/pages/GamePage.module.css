@@ -36,6 +36,19 @@
   filter: blur(80px);
 }
 
+.moveGuide {
+  position: relative;
+  z-index: 4;
+  margin: 7px auto 0;
+  color: #b9c9c0;
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+  text-align: center;
+}
+
+.moveGuide span { color: #d9ad47; padding-inline: 5px; }
+
 .autoCompleteOverlay {
   position: fixed;
   z-index: 500;
@@ -45,6 +58,10 @@
   pointer-events: none;
   background: rgba(0, 12, 9, .46);
   backdrop-filter: blur(2px);
+}
+
+@media (max-height: 720px) {
+  .moveGuide { display: none; }
 }
 
 .autoCompleteText {

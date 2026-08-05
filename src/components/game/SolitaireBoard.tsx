@@ -114,7 +114,7 @@ export const SolitaireBoard: React.FC = () => {
   }, [tableau, waste.cards, foundations, clearSelection, selectCard, moveToDestination]);
 
   return (
-    <section className={styles.board} aria-label="Klondike Solitaire table" onClick={() => selectedSource && clearSelection()}>
+    <section className={styles.board} aria-label="Klondike Solitaire table">
       <div className={styles.topRow}>
         <div className={styles.stockWasteRow}>
           <div
