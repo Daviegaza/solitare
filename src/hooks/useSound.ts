@@ -1,7 +1,8 @@
-import { useCallback } from 'react';
+import { useCallback, useEffect } from 'react';
 import { useSettingsStore } from '@/store';
 import {
   initAudio,
+  setMasterVolume,
   playCardPickup,
   playCardPlace,
   playCardFlip,
@@ -20,10 +21,14 @@ export function useSound() {
   const sfxEnabled = useSettingsStore((s) => s.settings.audio.sfxEnabled);
   const sfxVolume = useSettingsStore((s) => s.settings.audio.sfxVolume);
 
+  useEffect(() => {
+    setMasterVolume(sfxVolume);
+  }, [sfxVolume]);
+
   const ensureInit = useCallback(() => {
     initAudio();
-    // Volume is handled separately
-  }, []);
+    setMasterVolume(sfxVolume);
+  }, [sfxVolume]);
 
   const play = useCallback(
     (fn: () => void) => {

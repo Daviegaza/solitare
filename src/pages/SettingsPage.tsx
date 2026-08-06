@@ -68,6 +68,15 @@ export const SettingsPage: React.FC = () => {
               {settings.game.leftHanded ? 'ON' : 'OFF'}
             </button>
           </div>
+          <div className={styles.settingRow}>
+            <span>Winnable Deals Only</span>
+            <button
+              className={`${styles.toggle} ${settings.game.winnableDeals ? styles.toggleOn : ''}`}
+              onClick={() => updateGameSettings({ winnableDeals: !settings.game.winnableDeals })}
+            >
+              {settings.game.winnableDeals ? 'ON' : 'OFF'}
+            </button>
+          </div>
         </div>
 
         {/* Audio Settings */}
@@ -136,6 +145,15 @@ export const SettingsPage: React.FC = () => {
               onClick={() => updateAccessibilitySettings({ reducedMotion: !settings.accessibility.reducedMotion })}
             >
               {settings.accessibility.reducedMotion ? 'ON' : 'OFF'}
+            </button>
+          </div>
+          <div className={styles.settingRow}>
+            <span>Four-Color Deck</span>
+            <button
+              className={`${styles.toggle} ${settings.accessibility.fourColorDeck ? styles.toggleOn : ''}`}
+              onClick={() => updateAccessibilitySettings({ fourColorDeck: !settings.accessibility.fourColorDeck })}
+            >
+              {settings.accessibility.fourColorDeck ? 'ON' : 'OFF'}
             </button>
           </div>
         </div>

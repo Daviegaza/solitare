@@ -11,15 +11,27 @@
 .regionDesc { font-size: 11px; color: rgba(255,255,255,0.5); margin: 2px 0 0; }
 .lockIcon { color: rgba(255,255,255,0.3); }
 .completed { color: #4ade80; font-weight: 700; }
-.levelRow { display: flex; gap: 6px; align-items: center; }
+.levelRow { display: flex; gap: 6px; align-items: center; overflow-x: auto; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
 .levelDot {
+  flex: 0 0 auto;
   width: 32px; height: 32px; border-radius: 8px;
   background: rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: center;
   border: 1px solid rgba(255,255,255,0.1);
+  color: inherit;
+  cursor: pointer;
+  transition: transform .12s ease, filter .12s ease;
 }
+.levelDot:disabled { cursor: default; opacity: .6; }
+.levelDot:not(:disabled):hover { filter: brightness(1.15); transform: translateY(-1px); }
+.levelDot:not(:disabled):active { transform: translateY(0) scale(.95); }
 .completedDot { border-color: #4ade80; background: rgba(74,222,128,0.1); }
-.currentDot { border-color: #ffd700; background: rgba(255,215,0,0.1); }
+.currentDot { border-color: #ffd700; background: rgba(255,215,0,0.1); animation: currentPulse 1.6s ease-in-out infinite; }
 .stars { display: flex; }
 .levelNum { font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.5); }
 .more { font-size: 11px; color: rgba(255,255,255,0.3); }
+
+@keyframes currentPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, .4); }
+  50% { box-shadow: 0 0 0 5px rgba(255, 215, 0, 0); }
+}
 .regionReward { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 10px; }

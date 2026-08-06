@@ -61,12 +61,16 @@
 
 .winModal { border-color: #d1a544; }
 .winIcon { display: flex; justify-content: center; color: #ffd76a; filter: drop-shadow(0 0 13px rgba(255, 198, 55, .42)); animation: winBounce .6s ease; }
+.loseIcon { display: flex; justify-content: center; color: #9fb0a8; filter: drop-shadow(0 0 10px rgba(159, 176, 168, .3)); }
 .winTitle { font-size: 1.9rem; }
 .statsGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .statCard { position: relative; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 12px 6px; color: #e9bd51; border: 1px solid rgba(230, 196, 109, .15); border-radius: 12px; background: rgba(255,255,255,.045); }
 .statNumber { color: #fffaf0; font-size: 1.08rem; font-weight: 800; font-variant-numeric: tabular-nums; }
 .statName { color: #a7b7ae; font-size: .58rem; letter-spacing: .09em; text-transform: uppercase; }
 .newBest { position: absolute; top: -7px; right: -3px; padding: 2px 5px; color: #1d1b0e; border-radius: 999px; background: #ffda68; font-size: .46rem; font-weight: 900; }
+.bestLine { margin: -6px 0 0; color: #a7b7ae; font-size: .68rem; font-weight: 700; letter-spacing: .04em; text-align: center; }
+.loseBody { margin: -6px 0 0; color: #c7d3cb; font-size: .84rem; text-align: center; line-height: 1.4; }
+.loseMoves { margin: 0; color: #8fa198; font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; text-align: center; }
 .rewardsRow { display: flex; justify-content: center; gap: 9px; }
 .rewardBadge { min-height: 34px; display: flex; align-items: center; gap: 5px; padding: 6px 11px; color: #f4cc65; border: 1px solid rgba(215, 175, 71, .28); border-radius: 999px; background: rgba(213, 171, 62, .1); font-size: .74rem; font-weight: 800; }
 

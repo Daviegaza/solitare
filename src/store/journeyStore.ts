@@ -18,33 +18,27 @@ export const useJourneyStore = create<JourneyStore>((set, get) => ({
 
   completeLevel: (levelId, stars, score, time) => {
     const regions = get().regions.map((region) => {
-      const levels = region.levels.map((level) => {
-        if (level.id !== levelId) return level;
+      const levelIndex = region.levels.findIndex((l) => l.id === levelId);
+      if (levelIndex === -1) return region;
 
-        const newStars = Math.max(level.stars, stars);
-        const wasAlreadyCompleted = level.completed;
-
-        return {
-          ...level,
-          stars: newStars,
-          completed: true,
-          bestScore: level.bestScore === null ? score : Math.max(level.bestScore, score),
-          bestTime: level.bestTime === null ? time : Math.min(level.bestTime, time),
-        };
+      const levels = region.levels.map((level, index) => {
+        if (index === levelIndex) {
+          return {
+            ...level,
+            stars: Math.max(level.stars, stars),
+            completed: true,
+            bestScore: level.bestScore === null ? score : Math.max(level.bestScore, score),
+            bestTime: level.bestTime === null ? time : Math.min(level.bestTime, time),
+          };
+        }
+        // Unlock the next level in the region once this one is beaten.
+        if (index === levelIndex + 1) {
+          return { ...level, unlocked: true };
+        }
+        return level;
       });
 
-      // Unlock next level in region if needed
-      const completedLevel = levels.find((l) => l.id === levelId);
-      if (completedLevel && !completedLevel.completed) {
-        const completedIndex = levels.findIndex((l) => l.id === levelId);
-        if (completedIndex < levels.length - 1) {
-          levels[completedIndex + 1] = { ...levels[completedIndex + 1], unlocked: true };
-        }
-      }
-
-      // Check if region is completed
       const allCompleted = levels.every((l) => l.completed);
-      const regionCompleted = allCompleted && !region.completed;
 
       return { ...region, levels, completed: allCompleted };
     });

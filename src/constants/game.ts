@@ -36,6 +36,15 @@ export const SUIT_COLORS: Record<Suit, 'red' | 'black'> = {
   spades: 'black',
 };
 
+/** Display-only palette for the four-color deck accessibility option — never
+ *  used for move validation, which always keys off the two-color SUIT_COLORS above. */
+export const FOUR_COLOR_SUIT_HEX: Record<Suit, string> = {
+  hearts: '#b4261d',
+  diamonds: '#1c6fd6',
+  clubs: '#171714',
+  spades: '#1f7a3d',
+};
+
 export const SCORING = {
   WASTE_TO_TABLEAU: 5,
   WASTE_TO_FOUNDATION: 10,

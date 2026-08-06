@@ -329,7 +329,7 @@ JOURNEY_REGIONS.forEach((region, regionIdx) => {
       name: `${region.name} ${i + 1}`,
       difficulty: i < 3 ? 'beginner' : i < 6 ? 'easy' : i < 8 ? 'medium' : 'hard',
       drawMode: i % 3 === 0 ? 'draw-three' : 'draw-one',
-      seed: `journey_${regionIdx}_${i}_${Date.now()}`,
+      seed: `journey_${regionIdx}_${i}`,
       objective: { type: 'win', current: 0 },
       reward: { coins: 20 + i * 5, gems: i > 7 ? 1 : 0, xp: 50 + i * 10 },
       stars: 0,

@@ -15,8 +15,9 @@ import type {
   MoveSource,
   MoveDestination,
   Hint,
+  JourneyLevel,
 } from '@/types';
-import { createDeck, dealGame, createSnapshot, restoreSnapshot } from '@/engine';
+import { createDeck, dealGame, createSnapshot, restoreSnapshot, pickWinnableSeed } from '@/engine';
 import {
   isValidMove,
   executeMove,
@@ -35,6 +36,37 @@ import {
   calculateXP,
 } from '@/engine/scoring/calculator';
 import { getDailySeed } from '@/services/dailyChallenge';
+import { SCORING } from '@/constants/game';
+import { useMissionStore } from './missionStore';
+import { useAchievementStore } from './achievementStore';
+import { useSettingsStore } from './settingsStore';
+import { usePlayerStore } from './playerStore';
+
+const TIME_TRIAL_SECONDS = 5 * 60;
+
+/** A deal is only unwinnable-from-here for certain when there is nothing left
+ *  to draw or cycle (stock and waste both empty) and no legal move exists —
+ *  a non-empty stock/waste can still be recycled into a different, useful
+ *  ordering, so this under-detects rather than ever falsely declaring a loss. */
+function isStuck(tableau: TableauColumn[], foundations: FoundationPile[], waste: WastePile, stock: StockPile): boolean {
+  if (stock.cards.length > 0 || waste.cards.length > 0) return false;
+  return generateHints(tableau, foundations, waste, stock).length === 0;
+}
+
+/** Mission/achievement side-effects for a completed move — called after every
+ *  successful move so progress updates live instead of only at win time. */
+function trackMoveProgress(move: GameMove, acesOnFoundationBefore: number): number {
+  if (move.destination.type !== 'foundation') return acesOnFoundationBefore;
+
+  useMissionStore.getState().updateProgress('move_to_foundation', move.cards.length);
+
+  const acesJustMoved = move.cards.filter((c) => c.rank === 'A').length;
+  const acesOnFoundationAfter = acesOnFoundationBefore + acesJustMoved;
+  if (acesOnFoundationBefore < 4 && acesOnFoundationAfter >= 4) {
+    useAchievementStore.getState().incrementProgress('ace_collector', 1);
+  }
+  return acesOnFoundationAfter;
+}
 
 type AutoCompleteStep = { source: MoveSource; destination: MoveDestination };
 
@@ -51,6 +83,7 @@ export interface GameStore {
   hintsUsed: number;
   undosUsed: number;
   faceDownRevealed: number;
+  acesOnFoundation: number;
   moveHistory: GameMove[];
   status: GameStatus;
   selectedSource: MoveSource | null;
@@ -61,12 +94,20 @@ export interface GameStore {
   gameMode: GameMode;
   drawMode: DrawMode;
   difficulty: Difficulty;
+  activeJourneyLevelId: string | null;
+  lossReason: 'stuck' | 'time-up' | null;
+  timeLimitSec: number | null;
+  timeRemainingSec: number | null;
+  vegasFeePaid: number;
+  vegasEarnings: number;
 
   // Actions
+  tickTimer: () => void;
   startNewGame: (mode: GameMode, drawMode: DrawMode, difficulty?: Difficulty, seed?: string, stockPassLimit?: number) => void;
   startDailyChallenge: (seed: string, drawMode: DrawMode) => void;
+  startJourneyLevel: (level: JourneyLevel) => void;
   selectCard: (source: MoveSource) => void;
-  moveToDestination: (destination: MoveDestination) => void;
+  moveToDestination: (destination: MoveDestination) => boolean;
   clearSelection: () => void;
   drawStock: () => void;
   undoMove: () => void;
@@ -95,6 +136,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
   hintsUsed: 0,
   undosUsed: 0,
   faceDownRevealed: 0,
+  acesOnFoundation: 0,
   moveHistory: [],
   status: 'idle',
   selectedSource: null,
@@ -105,12 +147,31 @@ export const useGameStore = create<GameStore>((set, get) => ({
   gameMode: 'classic-draw-one',
   drawMode: 'draw-one',
   difficulty: 'easy',
+  activeJourneyLevelId: null,
+  lossReason: null,
+  timeLimitSec: null,
+  timeRemainingSec: null,
+  vegasFeePaid: 0,
+  vegasEarnings: 0,
 
   startNewGame: (mode, drawMode, difficulty = 'easy', seed, stockPassLimit = 0) => {
+    const winnableDealsOn = useSettingsStore.getState().settings.game.winnableDeals;
+    const resolvedSeed = seed ?? (mode === 'winning-deal' || winnableDealsOn ? pickWinnableSeed(drawMode) : undefined);
     const deck = createDeck();
-    const deal = dealGame(deck, seed);
+    const deal = dealGame(deck, resolvedSeed);
+
+    const timeLimitSec = mode === 'time-trial' ? TIME_TRIAL_SECONDS : null;
+    const vegasFeePaid = mode === 'vegas' && usePlayerStore.getState().spendCoins(SCORING.VEGAS_ENTRY_FEE)
+      ? SCORING.VEGAS_ENTRY_FEE
+      : 0;
 
     set({
+      activeJourneyLevelId: null,
+      lossReason: null,
+      timeLimitSec,
+      timeRemainingSec: timeLimitSec,
+      vegasFeePaid,
+      vegasEarnings: 0,
       tableau: deal.tableau,
       foundations: deal.foundations,
       stock: deal.stock,
@@ -121,6 +182,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       hintsUsed: 0,
       undosUsed: 0,
       faceDownRevealed: 0,
+      acesOnFoundation: 0,
       moveHistory: [],
       status: 'playing',
       selectedSource: null,
@@ -134,8 +196,24 @@ export const useGameStore = create<GameStore>((set, get) => ({
     });
   },
 
+  tickTimer: () => {
+    const state = get();
+    if (state.status !== 'playing' || state.timeRemainingSec === null) return;
+    const next = state.timeRemainingSec - 1;
+    if (next <= 0) {
+      set({ timeRemainingSec: 0, status: 'lost', lossReason: 'time-up' });
+    } else {
+      set({ timeRemainingSec: next });
+    }
+  },
+
   startDailyChallenge: (seed, drawMode) => {
     get().startNewGame('daily-challenge', drawMode, 'medium', seed, 0);
+  },
+
+  startJourneyLevel: (level) => {
+    get().startNewGame('journey', level.drawMode, level.difficulty, level.seed, 0);
+    set({ activeJourneyLevelId: level.id });
   },
 
   selectCard: (source) => {
@@ -188,8 +266,18 @@ export const useGameStore = create<GameStore>((set, get) => ({
       state.hintsUsed,
       state.undosUsed,
       state.faceDownRevealed,
-      true,
+      useSettingsStore.getState().settings.game.autoFlip,
     );
+
+    const acesOnFoundation = trackMoveProgress(result.move, state.acesOnFoundation);
+    if (result.wasFlipped) useMissionStore.getState().updateProgress('reveal_cards', 1);
+
+    let vegasEarnings = state.vegasEarnings;
+    if (state.gameMode === 'vegas' && destination.type === 'foundation') {
+      const reward = SCORING.VEGAS_CARD_REWARD * result.move.cards.length;
+      vegasEarnings += reward;
+      usePlayerStore.getState().addCoins(reward);
+    }
 
     set({
       tableau: result.tableau,
@@ -200,6 +288,8 @@ export const useGameStore = create<GameStore>((set, get) => ({
       moves: result.moves,
       stockPasses: result.stockPasses,
       faceDownRevealed: result.faceDownRevealed,
+      acesOnFoundation,
+      vegasEarnings,
       moveHistory: [...state.moveHistory, result.move],
       selectedSource: null,
       currentHint: null,
@@ -217,6 +307,8 @@ export const useGameStore = create<GameStore>((set, get) => ({
         status: 'won',
         score: finalScore,
       });
+    } else if (isStuck(result.tableau, result.foundations, result.waste, result.stock)) {
+      set({ status: 'lost', lossReason: 'stuck' });
     }
 
     return true;
@@ -242,6 +334,10 @@ export const useGameStore = create<GameStore>((set, get) => ({
       stockPasses: result.stockPasses,
       selectedSource: null,
     });
+
+    if (isStuck(state.tableau, state.foundations, result.waste, result.stock)) {
+      set({ status: 'lost', lossReason: 'stuck' });
+    }
   },
 
   undoMove: () => {
@@ -293,6 +389,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       state.waste,
       state.stock,
     );
+    if (moves.length === 0) return;
     set({ autoCompleteMoves: moves, isAutoCompleting: true });
   },
 
@@ -323,8 +420,17 @@ export const useGameStore = create<GameStore>((set, get) => ({
       state.hintsUsed,
       state.undosUsed,
       state.faceDownRevealed,
-      true,
+      useSettingsStore.getState().settings.game.autoFlip,
     );
+
+    const acesOnFoundation = trackMoveProgress(result.move, state.acesOnFoundation);
+
+    let vegasEarnings = state.vegasEarnings;
+    if (state.gameMode === 'vegas') {
+      const reward = SCORING.VEGAS_CARD_REWARD * result.move.cards.length;
+      vegasEarnings += reward;
+      usePlayerStore.getState().addCoins(reward);
+    }
 
     set({
       tableau: result.tableau,
@@ -333,12 +439,14 @@ export const useGameStore = create<GameStore>((set, get) => ({
       waste: result.waste,
       score: result.score,
       moves: result.moves,
+      acesOnFoundation,
+      vegasEarnings,
       autoCompleteMoves: remaining,
       moveHistory: [...state.moveHistory, result.move],
     });
 
     if (remaining.length === 0 || checkWin(result.foundations)) {
-      const finalScore = state.score + calculateCompletionBonus(
+      const finalScore = result.score + calculateCompletionBonus(
         state.session?.elapsedTime ?? 0,
         state.hintsUsed,
         state.undosUsed,
@@ -369,6 +477,8 @@ export const useGameStore = create<GameStore>((set, get) => ({
       cards[cards.length - 1] = { ...cards[cards.length - 1], faceUp: true };
       return { ...c, cards };
     });
+
+    useMissionStore.getState().updateProgress('reveal_cards', 1);
 
     set({
       tableau: newTableau,

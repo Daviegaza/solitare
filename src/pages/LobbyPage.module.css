@@ -445,10 +445,17 @@
 .weekRow i { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid rgba(225, 199, 123, .28); border-radius: 50%; color: #82988d; background: rgba(0,0,0,.23); font-size: .7rem; font-style: normal; }
 .weekRow .dayComplete { color: #f9dc7e; border-color: #d8aa32; background: linear-gradient(180deg, #35a52f, #106120); box-shadow: 0 0 12px rgba(77, 213, 61, .3); }
 
-.cardNote { gap: 13px; }
+.cardNote { gap: 13px; width: 100%; border: none; background: none; text-align: left; cursor: default; }
+button.cardNote { cursor: pointer; }
 .rewardChest { display: grid; place-items: center; width: 50px; height: 43px; flex: 0 0 auto; border-radius: 11px; color: #ffe38b; background: linear-gradient(145deg, #c98614, #6f3600); box-shadow: 0 7px 14px rgba(0,0,0,.25); }
+.rewardChestPulse { animation: rewardPulse 1.6s ease-in-out infinite; }
 .cardNote p { margin: 0; color: #b8c9c0; font-size: .77rem; line-height: 1.5; }
 .cardNote strong { color: #f3ead5; }
+
+@keyframes rewardPulse {
+  0%, 100% { box-shadow: 0 7px 14px rgba(0,0,0,.25), 0 0 0 0 rgba(255, 211, 71, .55); }
+  50% { box-shadow: 0 7px 14px rgba(0,0,0,.25), 0 0 0 8px rgba(255, 211, 71, 0); }
+}
 
 .trackWrap { margin: 28px 2px 19px; }
 .track { height: 7px; border-radius: 999px; background: #061b15; border: 1px solid rgba(224, 192, 107, .24); }

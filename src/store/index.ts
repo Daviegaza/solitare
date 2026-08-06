@@ -1,4 +1,5 @@
 export { useGameStore } from './gameStore';
+export { useFreeCellStore } from './freecellStore';
 export { usePlayerStore } from './playerStore';
 export { useSettingsStore } from './settingsStore';
 export { useInventoryStore } from './inventoryStore';

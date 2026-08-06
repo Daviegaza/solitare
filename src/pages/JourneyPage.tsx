@@ -1,7 +1,8 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Star, Lock } from 'lucide-react';
-import { useJourneyStore } from '@/store';
+import { useGameStore, useJourneyStore } from '@/store';
+import type { JourneyLevel } from '@/types';
 import { BottomNav } from '@/components/common/BottomNav';
 import styles from './JourneyPage.module.css';
 
@@ -13,6 +14,13 @@ const REGION_EMOJIS: Record<string, string> = {
 export const JourneyPage: React.FC = () => {
   const navigate = useNavigate();
   const regions = useJourneyStore((s) => s.regions);
+  const startJourneyLevel = useGameStore((s) => s.startJourneyLevel);
+
+  const handleLevelClick = (level: JourneyLevel) => {
+    if (!level.unlocked) return;
+    startJourneyLevel(level);
+    navigate('/game');
+  };
 
   return (
     <div className={styles.page}>
@@ -36,10 +44,14 @@ export const JourneyPage: React.FC = () => {
 
             {region.unlocked && (
               <div className={styles.levelRow}>
-                {region.levels.slice(0, 5).map((level) => (
-                  <div
+                {region.levels.map((level) => (
+                  <button
                     key={level.id}
+                    type="button"
                     className={`${styles.levelDot} ${level.completed ? styles.completedDot : ''} ${level.unlocked && !level.completed ? styles.currentDot : ''}`}
+                    onClick={() => handleLevelClick(level)}
+                    disabled={!level.unlocked}
+                    aria-label={`${level.name}, ${level.completed ? `completed with ${level.stars} stars` : level.unlocked ? 'play now' : 'locked'}`}
                   >
                     {level.completed ? (
                       <div className={styles.stars}>
@@ -52,14 +64,13 @@ export const JourneyPage: React.FC = () => {
                           />
                         ))}
                       </div>
-                    ) : (
+                    ) : level.unlocked ? (
                       <span className={styles.levelNum}>{level.levelNumber}</span>
+                    ) : (
+                      <Lock size={10} />
                     )}
-                  </div>
+                  </button>
                 ))}
-                {region.levels.length > 5 && (
-                  <span className={styles.more}>+{region.levels.length - 5}</span>
-                )}
               </div>
             )}
 

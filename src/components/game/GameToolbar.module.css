@@ -19,6 +19,7 @@
 }
 
 .identityRow { justify-content: space-between; }
+.identityRow.leftHanded { flex-direction: row-reverse; }
 .miniProfile { gap: 8px; color: #f8f1e1; border: 0; background: none; cursor: pointer; text-align: left; }
 .miniProfile > span:first-child { display: grid; place-items: center; width: 36px; height: 36px; color: #f0c353; border: 1px solid #c99638; border-radius: 50%; background: #082d23; }
 .profileCopy { display: grid; gap: 1px; }
@@ -53,6 +54,12 @@
 .statsBar small { color: #b8c3bc; font-size: .61rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
 .statsBar strong { color: #fffaf0; font-family: var(--font-display); font-size: 1.05rem; font-variant-numeric: tabular-nums; }
 .moveIcon { display: grid; place-items: center; font-size: 1.8rem; font-weight: 900; line-height: 1; }
+.timeUrgent { color: #ff8a75 !important; animation: timeUrgentPulse 1s ease-in-out infinite; }
+
+@keyframes timeUrgentPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .55; }
+}
 
 .controlDock {
   position: relative;
@@ -93,6 +100,7 @@
 @media (max-width: 600px) {
   .gameHeader { width: calc(100% - 10px); padding-top: max(4px, env(safe-area-inset-top)); }
   .identityRow { position: absolute; z-index: 2; top: max(4px, env(safe-area-inset-top)); right: 3px; }
+  .identityRow.leftHanded { right: auto; left: 3px; }
   .miniProfile,
   .miniCurrencies > span { display: none; }
   .miniCurrencies button { min-width: 32px; min-height: 32px; }
@@ -122,6 +130,7 @@
 
 @media (max-height: 520px) and (orientation: landscape) {
   .identityRow { position: absolute; z-index: 2; top: 3px; right: 4px; }
+  .identityRow.leftHanded { right: auto; left: 4px; }
   .miniProfile,
   .miniCurrencies > span { display: none; }
   .gameTitle { display: none; }

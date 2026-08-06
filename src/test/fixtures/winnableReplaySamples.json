@@ -1,0 +1,5915 @@
+[
+  {
+    "seed": "royale_d1_617",
+    "drawMode": "draw-one",
+    "moves": [
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 6,
+        "priority": 0
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 4,
+        "di": 3,
+        "priority": 1
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 5,
+        "di": 6,
+        "priority": 1
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wt",
+        "di": 5,
+        "priority": 2
+      },
+      {
+        "type": "wt",
+        "di": 5,
+        "priority": 2
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 5,
+        "di": 5,
+        "priority": 1
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 0,
+        "di": 6,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 3,
+        "di": 0,
+        "priority": 1
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wt",
+        "di": 6,
+        "priority": 2
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 3,
+        "di": 6,
+        "priority": 1
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 5,
+        "idx": 8,
+        "priority": 0
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 8,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 5,
+        "idx": 7,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 7,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 5,
+        "idx": 6,
+        "priority": 0
+      },
+      {
+        "type": "wt",
+        "di": 5,
+        "priority": 2
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wt",
+        "di": 0,
+        "priority": 2
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wt",
+        "di": 2,
+        "priority": 2
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 2,
+        "di": 2,
+        "priority": 1
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 1,
+        "di": 1,
+        "priority": 1
+      },
+      {
+        "type": "tf",
+        "ci": 3,
+        "idx": 0,
+        "priority": 0
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 4,
+        "di": 1,
+        "priority": 1
+      },
+      {
+        "type": "tf",
+        "ci": 5,
+        "idx": 3,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 5,
+        "idx": 2,
+        "priority": 0
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 1,
+        "di": 3,
+        "priority": 1
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 1,
+        "di": 5,
+        "priority": 1
+      },
+      {
+        "type": "tf",
+        "ci": 1,
+        "idx": 0,
+        "priority": 0
+      },
+      {
+        "type": "wt",
+        "di": 1,
+        "priority": 2
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 2,
+        "di": 1,
+        "priority": 1
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 1,
+        "di": 3,
+        "priority": 1
+      },
+      {
+        "type": "wt",
+        "di": 1,
+        "priority": 2
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 4,
+        "di": 1,
+        "priority": 1
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 3,
+        "di": 4,
+        "priority": 1
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 2,
+        "di": 6,
+        "priority": 1
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 2,
+        "di": 0,
+        "priority": 1
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 1,
+        "di": 0,
+        "priority": 1
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 1,
+        "di": 6,
+        "priority": 1
+      },
+      {
+        "type": "wt",
+        "di": 2,
+        "priority": 2
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 1,
+        "idx": 7,
+        "priority": 0
+      },
+      {
+        "type": "wt",
+        "di": 4,
+        "priority": 2
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 2,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 2,
+        "di": 6,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 0,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 2,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 0,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 0,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 6,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tf",
+        "ci": 3,
+        "idx": 5,
+        "priority": 0
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 5,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 6,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 5,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 0,
+        "idx": 4,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 4,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 0,
+        "idx": 3,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 3,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 2,
+        "priority": 0
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 2,
+        "di": 6,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 3,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tf",
+        "ci": 3,
+        "idx": 2,
+        "priority": 0
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 2,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "tf",
+        "ci": 0,
+        "idx": 1,
+        "priority": 0
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 1,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 2,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 1,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 3,
+        "idx": 0,
+        "priority": 0
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 1,
+        "di": 6,
+        "priority": 3
+      },
+      {
+        "type": "tf",
+        "ci": 1,
+        "idx": 0,
+        "priority": 0
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 0,
+        "di": 1,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 0,
+        "di": 0,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 0,
+        "di": 2,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 0,
+        "di": 1,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 0,
+        "di": 3,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 0,
+        "di": 2,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 0,
+        "di": 4,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 0,
+        "di": 3,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 0,
+        "di": 5,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 0,
+        "di": 4,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 0,
+        "di": 6,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 0,
+        "di": 5,
+        "priority": 4
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 7,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 5,
+        "idx": 6,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 6,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 5,
+        "idx": 5,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 5,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 5,
+        "idx": 4,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 4,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 5,
+        "idx": 3,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 3,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 5,
+        "idx": 2,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 2,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 5,
+        "idx": 1,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 1,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 5,
+        "idx": 0,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 0,
+        "priority": 0
+      }
+    ]
+  },
+  {
+    "seed": "royale_d1_170",
+    "drawMode": "draw-one",
+    "moves": [
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 4,
+        "di": 6,
+        "priority": 1
+      },
+      {
+        "type": "tf",
+        "ci": 4,
+        "idx": 3,
+        "priority": 0
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 0,
+        "di": 2,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wt",
+        "di": 5,
+        "priority": 2
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wt",
+        "di": 6,
+        "priority": 2
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wt",
+        "di": 0,
+        "priority": 2
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wt",
+        "di": 5,
+        "priority": 2
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wt",
+        "di": 6,
+        "priority": 2
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wt",
+        "di": 1,
+        "priority": 2
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 4,
+        "idx": 2,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 1,
+        "idx": 2,
+        "priority": 0
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 1,
+        "di": 4,
+        "priority": 1
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 0,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 0,
+        "di": 1,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 4,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 6,
+        "recycleFirst": true
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 0,
+        "di": 0,
+        "priority": 4
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 3,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 0,
+        "di": 1,
+        "priority": 4
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 4,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 0,
+        "di": 0,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 3,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wt",
+        "di": 1,
+        "priority": 2
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 6,
+        "di": 1,
+        "priority": 1
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 3,
+        "di": 6,
+        "priority": 1
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 4,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 7,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 3,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 4,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 3,
+        "di": 6,
+        "priority": 3
+      },
+      {
+        "type": "tf",
+        "ci": 4,
+        "idx": 2,
+        "priority": 0
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 3,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 6,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 4,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 2,
+        "di": 6,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 3,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 4,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 6,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 5,
+        "priority": 0
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 4,
+        "di": 3,
+        "priority": 1
+      },
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 3,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 4,
+        "idx": 3,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 5,
+        "idx": 7,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 5,
+        "idx": 6,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 5,
+        "idx": 5,
+        "priority": 0
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 2,
+        "di": 6,
+        "priority": 1
+      },
+      {
+        "type": "tf",
+        "ci": 2,
+        "idx": 1,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 4,
+        "idx": 2,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 4,
+        "idx": 1,
+        "priority": 0
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 4,
+        "di": 0,
+        "priority": 1
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 3,
+        "di": 4,
+        "priority": 1
+      },
+      {
+        "type": "wt",
+        "di": 4,
+        "priority": 2
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 2,
+        "di": 4,
+        "priority": 1
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 1,
+        "di": 6,
+        "priority": 1
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 4,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 3,
+        "di": 5,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 4,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 3,
+        "di": 6,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 4,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 3,
+        "di": 5,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wt",
+        "di": 6,
+        "priority": 2
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 4,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 4,
+        "di": 6,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wt",
+        "di": 0,
+        "priority": 2
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 2,
+        "di": 0,
+        "priority": 1
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 1,
+        "di": 1,
+        "priority": 1
+      },
+      {
+        "type": "tf",
+        "ci": 5,
+        "idx": 0,
+        "priority": 0
+      },
+      {
+        "type": "wt",
+        "di": 5,
+        "priority": 2
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 5,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 2,
+        "idx": 0,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 0,
+        "idx": 4,
+        "priority": 0
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 1,
+        "idx": 4,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 0,
+        "idx": 3,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 1,
+        "idx": 3,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 0,
+        "idx": 2,
+        "priority": 0
+      },
+      {
+        "type": "wt",
+        "di": 0,
+        "priority": 2
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 2,
+        "di": 0,
+        "priority": 1
+      },
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 1,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 4,
+        "idx": 5,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 0,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 0,
+        "idx": 5,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 0,
+        "idx": 4,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 4,
+        "idx": 4,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 0,
+        "idx": 3,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 1,
+        "idx": 2,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 3,
+        "idx": 0,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 4,
+        "idx": 3,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 0,
+        "idx": 2,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 1,
+        "idx": 1,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 4,
+        "idx": 2,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 0,
+        "idx": 1,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 0,
+        "idx": 0,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 1,
+        "idx": 0,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 4,
+        "idx": 1,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 4,
+        "idx": 0,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 5,
+        "idx": 0,
+        "priority": 0
+      }
+    ]
+  },
+  {
+    "seed": "royale_d1_6",
+    "drawMode": "draw-one",
+    "moves": [
+      {
+        "type": "tf",
+        "ci": 2,
+        "idx": 2,
+        "priority": 0
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 5,
+        "di": 4,
+        "priority": 1
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wt",
+        "di": 0,
+        "priority": 2
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 4,
+        "di": 0,
+        "priority": 1
+      },
+      {
+        "type": "tf",
+        "ci": 5,
+        "idx": 3,
+        "priority": 0
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wt",
+        "di": 4,
+        "priority": 2
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 1,
+        "di": 4,
+        "priority": 1
+      },
+      {
+        "type": "tf",
+        "ci": 1,
+        "idx": 0,
+        "priority": 0
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 4,
+        "di": 1,
+        "priority": 1
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 3,
+        "di": 3,
+        "priority": 1
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 1,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 3,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 1,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wt",
+        "di": 0,
+        "priority": 2
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 4,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 2,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 4,
+        "idx": 4,
+        "priority": 0
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wt",
+        "di": 5,
+        "priority": 2
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wt",
+        "di": 6,
+        "priority": 2
+      },
+      {
+        "type": "wt",
+        "di": 6,
+        "priority": 2
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 2,
+        "di": 6,
+        "priority": 1
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 1,
+        "di": 4,
+        "priority": 1
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wt",
+        "di": 1,
+        "priority": 2
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 6,
+        "di": 1,
+        "priority": 1
+      },
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 5,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 2,
+        "idx": 0,
+        "priority": 0
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 3,
+        "di": 6,
+        "priority": 1
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 4,
+        "di": 5,
+        "priority": 1
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 3,
+        "di": 4,
+        "priority": 1
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 2,
+        "di": 5,
+        "priority": 1
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 2,
+        "di": 6,
+        "priority": 1
+      },
+      {
+        "type": "tf",
+        "ci": 3,
+        "idx": 1,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 1,
+        "idx": 9,
+        "priority": 0
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 1,
+        "di": 2,
+        "priority": 1
+      },
+      {
+        "type": "wt",
+        "di": 3,
+        "priority": 2
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 1,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tf",
+        "ci": 0,
+        "idx": 0,
+        "priority": 0
+      },
+      {
+        "type": "wt",
+        "di": 0,
+        "priority": 2
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 1,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 5,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 0,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 1,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 6,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 4,
+        "di": 6,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 1,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 0,
+        "di": 3,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 7,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 1,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 0,
+        "di": 0,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 6,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 1,
+        "di": 5,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 1,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 7,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 0,
+        "di": 1,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 1,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 0,
+        "di": 2,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 6,
+        "di": 2,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 1,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 4,
+        "di": 6,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 7,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 0,
+        "di": 0,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 1,
+        "di": 2,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 6,
+        "di": 2,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 0,
+        "di": 1,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 1,
+        "di": 5,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 1,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 7,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 0,
+        "di": 2,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 1,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 4,
+        "di": 6,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 0,
+        "di": 3,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 1,
+        "di": 2,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 6,
+        "di": 2,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 1,
+        "di": 5,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 1,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 0,
+        "di": 0,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 7,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 1,
+        "di": 2,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 0,
+        "di": 1,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 6,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 4,
+        "di": 6,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 1,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 7,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 0,
+        "di": 2,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 1,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 0,
+        "di": 0,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 6,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 1,
+        "di": 2,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 1,
+        "di": 5,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 7,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 1,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 6,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 0,
+        "di": 1,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 1,
+        "di": 2,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 4,
+        "di": 6,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 0,
+        "di": 0,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 1,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 7,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 1,
+        "di": 5,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 1,
+        "di": 2,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 0,
+        "di": 3,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 6,
+        "di": 2,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 1,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 7,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 4,
+        "di": 6,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 1,
+        "di": 2,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 6,
+        "di": 2,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 0,
+        "di": 1,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 1,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 0,
+        "di": 0,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 7,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 1,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 1,
+        "di": 5,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 6,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 0,
+        "di": 2,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 1,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 7,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 0,
+        "di": 1,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 1,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 4,
+        "di": 6,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 6,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 1,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 0,
+        "di": 0,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 0,
+        "di": 2,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 1,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 7,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 1,
+        "di": 5,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 1,
+        "di": 2,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 0,
+        "di": 3,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 6,
+        "di": 2,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 1,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 0,
+        "di": 0,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 7,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 4,
+        "di": 6,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 1,
+        "di": 2,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 6,
+        "di": 2,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 0,
+        "di": 1,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 1,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 0,
+        "di": 2,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 7,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 1,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 0,
+        "di": 3,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 6,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 1,
+        "di": 5,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 1,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 7,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 0,
+        "di": 0,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 1,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 0,
+        "di": 1,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 6,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 1,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 4,
+        "di": 6,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 7,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 0,
+        "di": 2,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 1,
+        "di": 2,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 6,
+        "di": 2,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 4,
+        "priority": 0
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 1,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 7,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 1,
+        "di": 5,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 1,
+        "di": 2,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 0,
+        "di": 0,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 6,
+        "di": 2,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 1,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 0,
+        "di": 1,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 7,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 4,
+        "di": 6,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 1,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 6,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 0,
+        "di": 2,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 1,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 0,
+        "di": 0,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 7,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 1,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 1,
+        "di": 5,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 6,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 0,
+        "di": 1,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 1,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 0,
+        "di": 2,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 7,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 1,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 4,
+        "di": 6,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 6,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 0,
+        "di": 3,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 1,
+        "di": 2,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 7,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 0,
+        "di": 0,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 1,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 1,
+        "di": 5,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 6,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 1,
+        "di": 2,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 0,
+        "di": 1,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 7,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 0,
+        "di": 2,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 1,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 6,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 4,
+        "di": 6,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 1,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 0,
+        "di": 0,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 7,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 1,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 0,
+        "di": 1,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 1,
+        "di": 5,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 1,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 6,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 0,
+        "di": 2,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 1,
+        "di": 2,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 0,
+        "di": 3,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 7,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 1,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 4,
+        "di": 6,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 6,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 0,
+        "di": 1,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 1,
+        "di": 2,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 7,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 0,
+        "di": 0,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 1,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 1,
+        "di": 5,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 6,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 1,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 0,
+        "di": 2,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 0,
+        "di": 1,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 1,
+        "di": 2,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 7,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 4,
+        "di": 6,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 1,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 0,
+        "di": 0,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 6,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 6,
+        "recycleFirst": true
+      },
+      {
+        "type": "wt",
+        "di": 2,
+        "priority": 2
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 1,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 7,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 1,
+        "di": 2,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 1,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 1,
+        "di": 5,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 1,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wt",
+        "di": 3,
+        "priority": 2
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 1,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 1,
+        "di": 2,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 6,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 1,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 4,
+        "di": 6,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 7,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wt",
+        "di": 3,
+        "priority": 2
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 1,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 2,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 6,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 1,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 1,
+        "di": 5,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 7,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wt",
+        "di": 6,
+        "priority": 2
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 1,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 2,
+        "di": 2,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 6,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 1,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 5,
+        "di": 6,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 7,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 1,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 2,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 6,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 1,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 2,
+        "di": 5,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 7,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wt",
+        "di": 2,
+        "priority": 2
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 1,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 6,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 5,
+        "di": 6,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 1,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wt",
+        "di": 5,
+        "priority": 2
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 1,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 7,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 3,
+        "di": 5,
+        "priority": 3
+      },
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 2,
+        "priority": 0
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 1,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 6,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tf",
+        "ci": 4,
+        "idx": 5,
+        "priority": 0
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 1,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 6,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 5,
+        "di": 6,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 1,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 5,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 1,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wt",
+        "di": 2,
+        "priority": 2
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 2,
+        "di": 2,
+        "priority": 1
+      },
+      {
+        "type": "tf",
+        "ci": 5,
+        "idx": 1,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 0,
+        "idx": 9,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 0,
+        "idx": 8,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 0,
+        "idx": 7,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 2,
+        "idx": 6,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 2,
+        "idx": 5,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 4,
+        "idx": 4,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 3,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 5,
+        "idx": 0,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 2,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 0,
+        "idx": 6,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 1,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 0,
+        "idx": 5,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 0,
+        "idx": 4,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 2,
+        "idx": 4,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 0,
+        "idx": 3,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 2,
+        "idx": 3,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 0,
+        "idx": 2,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 3,
+        "idx": 2,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 0,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 4,
+        "idx": 3,
+        "priority": 0
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 4,
+        "idx": 2,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 2,
+        "idx": 2,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 0,
+        "idx": 1,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 2,
+        "idx": 1,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 0,
+        "idx": 0,
+        "priority": 0
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 1,
+        "di": 2,
+        "priority": 3
+      },
+      {
+        "type": "tf",
+        "ci": 3,
+        "idx": 0,
+        "priority": 0
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 0,
+        "di": 0,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 0,
+        "di": 1,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 0,
+        "di": 2,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 0,
+        "di": 0,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 0,
+        "di": 3,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 0,
+        "di": 5,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 0,
+        "di": 6,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 0,
+        "di": 3,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 0,
+        "di": 5,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 0,
+        "di": 6,
+        "priority": 4
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 4,
+        "idx": 1,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 4,
+        "idx": 0,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 1,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 5,
+        "idx": 0,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 0,
+        "priority": 0
+      }
+    ]
+  },
+  {
+    "seed": "royale_d3_134",
+    "drawMode": "draw-three",
+    "moves": [
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 4,
+        "di": 3,
+        "priority": 1
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 3,
+        "di": 2,
+        "priority": 1
+      },
+      {
+        "type": "tf",
+        "ci": 4,
+        "idx": 2,
+        "priority": 0
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 1,
+        "di": 2,
+        "priority": 1
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wt",
+        "di": 3,
+        "priority": 2
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 5,
+        "di": 3,
+        "priority": 1
+      },
+      {
+        "type": "tf",
+        "ci": 5,
+        "idx": 4,
+        "priority": 0
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 4,
+        "di": 5,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wt",
+        "di": 0,
+        "priority": 2
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 3,
+        "di": 0,
+        "priority": 1
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 1,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 3,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 4,
+        "di": 2,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 1,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 4,
+        "di": 5,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 1,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 3,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 4,
+        "di": 2,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 1,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 1,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 4,
+        "di": 5,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 3,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 1,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 6,
+        "recycleFirst": true
+      },
+      {
+        "type": "wt",
+        "di": 3,
+        "priority": 2
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 1,
+        "di": 3,
+        "priority": 1
+      },
+      {
+        "type": "tf",
+        "ci": 1,
+        "idx": 0,
+        "priority": 0
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 2,
+        "di": 1,
+        "priority": 1
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 1,
+        "di": 5,
+        "priority": 1
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 1,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 3,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 5,
+        "di": 2,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 1,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 4,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 3,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 1,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 2,
+        "di": 5,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 1,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wt",
+        "di": 4,
+        "priority": 2
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 2,
+        "di": 4,
+        "priority": 1
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 1,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 3,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 4,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 5,
+        "di": 2,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wt",
+        "di": 1,
+        "priority": 2
+      },
+      {
+        "type": "wt",
+        "di": 4,
+        "priority": 2
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 4,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 2,
+        "di": 5,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 0,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 6,
+        "di": 2,
+        "priority": 1
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 5,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 4,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wt",
+        "di": 3,
+        "priority": 2
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 2,
+        "di": 5,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 5,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 4,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 0,
+        "idx": 7,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 3,
+        "idx": 2,
+        "priority": 0
+      },
+      {
+        "type": "wt",
+        "di": 1,
+        "priority": 2
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 5,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 2,
+        "di": 5,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 7,
+        "di": 6,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 5,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 6,
+        "recycleFirst": true
+      },
+      {
+        "type": "wt",
+        "di": 0,
+        "priority": 2
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 5,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 4,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 6,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 5,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wt",
+        "di": 5,
+        "priority": 2
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 5,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 3,
+        "di": 5,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 7,
+        "di": 6,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 5,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 5,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 5,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wt",
+        "di": 3,
+        "priority": 2
+      },
+      {
+        "type": "wt",
+        "di": 5,
+        "priority": 2
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 5,
+        "di": 5,
+        "priority": 1
+      },
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 4,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 3,
+        "priority": 0
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 4,
+        "idx": 7,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 3,
+        "idx": 2,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 2,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 1,
+        "priority": 0
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 0,
+        "di": 6,
+        "priority": 3
+      },
+      {
+        "type": "wt",
+        "di": 0,
+        "priority": 2
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 4,
+        "idx": 6,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 4,
+        "idx": 5,
+        "priority": 0
+      },
+      {
+        "type": "wt",
+        "di": 1,
+        "priority": 2
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 5,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 4,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 5,
+        "idx": 7,
+        "priority": 0
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 5,
+        "di": 5,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 3,
+        "di": 6,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 6,
+        "recycleFirst": true
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 4,
+        "idx": 2,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 4,
+        "idx": 1,
+        "priority": 0
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 3,
+        "idx": 1,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 5,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 4,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 5,
+        "idx": 7,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 5,
+        "idx": 6,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 5,
+        "idx": 5,
+        "priority": 0
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 3,
+        "di": 3,
+        "priority": 1
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 2,
+        "di": 0,
+        "priority": 1
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 1,
+        "di": 2,
+        "priority": 1
+      },
+      {
+        "type": "tf",
+        "ci": 5,
+        "idx": 0,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 3,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 1,
+        "idx": 4,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 4,
+        "idx": 0,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 2,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 1,
+        "idx": 3,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 1,
+        "idx": 2,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 0,
+        "idx": 1,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 1,
+        "idx": 1,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 1,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 3,
+        "idx": 2,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 2,
+        "idx": 1,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 1,
+        "idx": 0,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 2,
+        "idx": 0,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 0,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 3,
+        "idx": 1,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 0,
+        "idx": 0,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 3,
+        "idx": 0,
+        "priority": 0
+      }
+    ]
+  },
+  {
+    "seed": "royale_d3_142",
+    "drawMode": "draw-three",
+    "moves": [
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 2,
+        "di": 0,
+        "priority": 1
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 1,
+        "di": 5,
+        "priority": 1
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 6,
+        "di": 1,
+        "priority": 1
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wt",
+        "di": 1,
+        "priority": 2
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 5,
+        "di": 1,
+        "priority": 1
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 4,
+        "di": 1,
+        "priority": 1
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 3,
+        "di": 5,
+        "priority": 1
+      },
+      {
+        "type": "tf",
+        "ci": 3,
+        "idx": 2,
+        "priority": 0
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wt",
+        "di": 5,
+        "priority": 2
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 5,
+        "di": 5,
+        "priority": 1
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 1,
+        "di": 6,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wt",
+        "di": 5,
+        "priority": 2
+      },
+      {
+        "type": "wt",
+        "di": 2,
+        "priority": 2
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 5,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "draw",
+        "priority": 6,
+        "recycleFirst": true
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "wt",
+        "di": 5,
+        "priority": 2
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 1,
+        "di": 6,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 0,
+        "di": 5,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 1,
+        "di": 2,
+        "priority": 1
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 8,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 5,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 1,
+        "di": 5,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wt",
+        "di": 6,
+        "priority": 2
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 8,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 4,
+        "idx": 4,
+        "priority": 0
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 1,
+        "di": 5,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wt",
+        "di": 0,
+        "priority": 2
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 8,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 2,
+        "di": 6,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 6,
+        "recycleFirst": true
+      },
+      {
+        "type": "wt",
+        "di": 2,
+        "priority": 2
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 4,
+        "di": 2,
+        "priority": 1
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 1,
+        "di": 5,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 6,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 5,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 8,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 2,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 1,
+        "idx": 3,
+        "priority": 0
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 3,
+        "di": 1,
+        "priority": 1
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 2,
+        "di": 1,
+        "priority": 1
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 1,
+        "di": 5,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 2,
+        "di": 2,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 9,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 5,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 6,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 5,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wt",
+        "di": 5,
+        "priority": 2
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 2,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 1,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 2,
+        "di": 2,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 9,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 3,
+        "di": 5,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 6,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 6,
+        "recycleFirst": true
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 2,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 2,
+        "di": 2,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 8,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 9,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 6,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 2,
+        "di": 2,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 1,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 6,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 5,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 2,
+        "di": 2,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 3,
+        "di": 5,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 2,
+        "di": 2,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 6,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 8,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 5,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 6,
+        "recycleFirst": true
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 0,
+        "idx": 2,
+        "priority": 0
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 1,
+        "di": 5,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 2,
+        "di": 2,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 6,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 5,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wt",
+        "di": 5,
+        "priority": 2
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 0,
+        "di": 5,
+        "priority": 3
+      },
+      {
+        "type": "wt",
+        "di": 1,
+        "priority": 2
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 3,
+        "di": 1,
+        "priority": 1
+      },
+      {
+        "type": "tf",
+        "ci": 5,
+        "idx": 2,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 3,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 2,
+        "idx": 8,
+        "priority": 0
+      },
+      {
+        "type": "tt",
+        "ci": 4,
+        "idx": 1,
+        "di": 6,
+        "priority": 1
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 1,
+        "di": 3,
+        "priority": 1
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 0,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 6,
+        "di": 6,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 4,
+        "di": 5,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 4,
+        "di": 5,
+        "priority": 3
+      },
+      {
+        "type": "tf",
+        "ci": 3,
+        "idx": 3,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 4,
+        "idx": 0,
+        "priority": 0
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 1,
+        "di": 2,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 7,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 7,
+        "di": 1,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 4,
+        "di": 5,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 0,
+        "di": 0,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 6,
+        "di": 6,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 0,
+        "di": 4,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 2,
+        "idx": 0,
+        "di": 0,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 3,
+        "di": 5,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 5,
+        "idx": 1,
+        "di": 0,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 7,
+        "di": 4,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 7,
+        "di": 3,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 0,
+        "idx": 0,
+        "di": 1,
+        "priority": 4
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 4,
+        "di": 5,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 3,
+        "idx": 3,
+        "di": 5,
+        "priority": 3
+      },
+      {
+        "type": "tt",
+        "ci": 1,
+        "idx": 0,
+        "di": 2,
+        "priority": 4
+      },
+      {
+        "type": "draw",
+        "priority": 5
+      },
+      {
+        "type": "wt",
+        "di": 0,
+        "priority": 2
+      },
+      {
+        "type": "wt",
+        "di": 0,
+        "priority": 2
+      },
+      {
+        "type": "wt",
+        "di": 1,
+        "priority": 2
+      },
+      {
+        "type": "tt",
+        "ci": 6,
+        "idx": 2,
+        "di": 1,
+        "priority": 1
+      },
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 1,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 4,
+        "idx": 9,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 4,
+        "idx": 8,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 4,
+        "idx": 7,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 5,
+        "idx": 5,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 5,
+        "idx": 4,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 4,
+        "idx": 6,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 5,
+        "idx": 3,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 4,
+        "idx": 5,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 5,
+        "idx": 2,
+        "priority": 0
+      },
+      {
+        "type": "wf",
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 3,
+        "idx": 2,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 1,
+        "idx": 5,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 1,
+        "idx": 4,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 2,
+        "idx": 3,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 3,
+        "idx": 1,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 3,
+        "idx": 0,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 1,
+        "idx": 3,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 1,
+        "idx": 2,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 2,
+        "idx": 2,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 2,
+        "idx": 1,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 4,
+        "idx": 4,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 5,
+        "idx": 1,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 4,
+        "idx": 3,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 5,
+        "idx": 0,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 4,
+        "idx": 2,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 0,
+        "idx": 1,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 4,
+        "idx": 1,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 0,
+        "idx": 0,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 4,
+        "idx": 0,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 6,
+        "idx": 0,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 1,
+        "idx": 1,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 1,
+        "idx": 0,
+        "priority": 0
+      },
+      {
+        "type": "tf",
+        "ci": 2,
+        "idx": 0,
+        "priority": 0
+      }
+    ]
+  }
+]

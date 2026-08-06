@@ -56,6 +56,8 @@ export function generateAutoCompleteMoves(
     ...f,
     cards: [...f.cards],
   }));
+  const tableauCopy = tableau.map((col) => ({ ...col, cards: [...col.cards] }));
+  const wasteCopy: WastePile = { cards: [...waste.cards] };
 
   // Keep finding moves until all cards are in foundations
   let found = true;
@@ -67,8 +69,8 @@ export function generateAutoCompleteMoves(
     iterations++;
 
     // Check waste
-    if (waste.cards.length > 0) {
-      const card = waste.cards[waste.cards.length - 1];
+    if (wasteCopy.cards.length > 0) {
+      const card = wasteCopy.cards[wasteCopy.cards.length - 1];
       for (let fIdx = 0; fIdx < foundationsCopy.length; fIdx++) {
         if (canMoveToFoundation(card, foundationsCopy[fIdx])) {
           moves.push({
@@ -78,7 +80,7 @@ export function generateAutoCompleteMoves(
           const f = foundationsCopy[fIdx];
           if (f.suit === null) f.suit = card.suit;
           f.cards.push({ ...card });
-          waste.cards.pop();
+          wasteCopy.cards.pop();
           found = true;
           break;
         }
@@ -88,8 +90,8 @@ export function generateAutoCompleteMoves(
     if (found) continue;
 
     // Check tableau
-    for (let tIdx = 0; tIdx < tableau.length; tIdx++) {
-      const col = tableau[tIdx];
+    for (let tIdx = 0; tIdx < tableauCopy.length; tIdx++) {
+      const col = tableauCopy[tIdx];
       const top = getTopCard(col);
       if (!top) continue;
 

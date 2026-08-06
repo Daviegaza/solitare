@@ -1,8 +1,9 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Play, Clock, Calendar, Zap, Coffee, Map } from 'lucide-react';
+import { Play, Clock, Calendar, Coffee, Map, ShieldCheck, DollarSign, LayoutGrid } from 'lucide-react';
 import { useGameStore } from '@/store';
+import { SCORING } from '@/constants/game';
 import { BottomNav } from '@/components/common/BottomNav';
 import styles from './ModesPage.module.css';
 
@@ -69,12 +70,24 @@ export const ModesPage: React.FC = () => {
     {
       id: 'relax',
       title: 'Relax Mode',
-      description: 'No pressure. Unlimited hints and undo. Just enjoy.',
+      description: 'No clock, no pressure. A calm table for a slow game.',
       difficulty: 'Easy',
       icon: <Coffee size={22} />,
       drawMode: 'draw-one',
       action: () => {
         startGame('relax', 'draw-one');
+        navigate('/game');
+      },
+    },
+    {
+      id: 'vegas',
+      title: 'Vegas Solitaire',
+      description: `${SCORING.VEGAS_ENTRY_FEE} coins to play. Earn ${SCORING.VEGAS_CARD_REWARD} per card banked to the foundations.`,
+      difficulty: 'Hard',
+      icon: <DollarSign size={22} />,
+      drawMode: 'draw-three',
+      action: () => {
+        startGame('vegas', 'draw-three');
         navigate('/game');
       },
     },
@@ -86,6 +99,27 @@ export const ModesPage: React.FC = () => {
       icon: <Map size={22} />,
       drawMode: 'draw-one',
       action: () => navigate('/journey'),
+    },
+    {
+      id: 'freecell',
+      title: 'FreeCell',
+      description: 'All 52 cards dealt face up. Use 4 free cells to work them free.',
+      difficulty: 'Strategic',
+      icon: <LayoutGrid size={22} />,
+      drawMode: 'draw-one',
+      action: () => navigate('/freecell'),
+    },
+    {
+      id: 'winning-deal',
+      title: 'Winning Deal',
+      description: 'Solver-verified: every deal here is provably winnable.',
+      difficulty: 'Guaranteed',
+      icon: <ShieldCheck size={22} />,
+      drawMode: 'draw-one',
+      action: () => {
+        startGame('winning-deal', 'draw-one');
+        navigate('/game');
+      },
     },
   ];
 

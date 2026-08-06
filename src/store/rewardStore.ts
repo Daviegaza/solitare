@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import type { DailyRewardDay } from '@/types';
 import { loadFromStorage, saveToStorage } from '@/engine/persistence/storage';
+import { getLocalDateStr } from '@/utils/date';
 
 const REWARD_KEY = 'solitaire_daily_rewards';
 
@@ -40,7 +41,7 @@ export const useRewardStore = create<RewardStore>((set, get) => {
 
     claimToday: () => {
       const state = get();
-      const today = new Date().toISOString().split('T')[0];
+      const today = getLocalDateStr();
 
       if (state.lastClaimedAt === today) return null;
 
@@ -61,7 +62,7 @@ export const useRewardStore = create<RewardStore>((set, get) => {
 
     canClaim: () => {
       const state = get();
-      const today = new Date().toISOString().split('T')[0];
+      const today = getLocalDateStr();
       return state.lastClaimedAt !== today;
     },
 

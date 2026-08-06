@@ -1,5 +1,7 @@
-import React, { Suspense, lazy } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
+import { useSettingsStore, useMissionStore } from '@/store';
 
 const SplashPage = lazy(() => import('@/pages/SplashPage').then((module) => ({ default: module.SplashPage })));
 const OnboardingPage = lazy(() => import('@/pages/OnboardingPage').then((module) => ({ default: module.OnboardingPage })));
@@ -7,6 +9,7 @@ const ProfileSetupPage = lazy(() => import('@/pages/ProfileSetupPage').then((mod
 const LobbyPage = lazy(() => import('@/pages/LobbyPage').then((module) => ({ default: module.LobbyPage })));
 const ModesPage = lazy(() => import('@/pages/ModesPage').then((module) => ({ default: module.ModesPage })));
 const GamePage = lazy(() => import('@/pages/GamePage').then((module) => ({ default: module.GamePage })));
+const FreeCellPage = lazy(() => import('@/pages/FreeCellPage').then((module) => ({ default: module.FreeCellPage })));
 const DailyChallengePage = lazy(() => import('@/pages/DailyChallengePage').then((module) => ({ default: module.DailyChallengePage })));
 const JourneyPage = lazy(() => import('@/pages/JourneyPage').then((module) => ({ default: module.JourneyPage })));
 const MissionsPage = lazy(() => import('@/pages/MissionsPage').then((module) => ({ default: module.MissionsPage })));
@@ -28,7 +31,25 @@ function LoadingFallback() {
   );
 }
 
-export const App: React.FC = () => (
+export const App: React.FC = () => {
+  const accessibility = useSettingsStore((s) => s.settings.accessibility);
+  const leftHanded = useSettingsStore((s) => s.settings.game.leftHanded);
+
+  // Surface accessibility settings as root attributes so plain CSS can react to them.
+  useEffect(() => {
+    const root = document.documentElement;
+    root.dataset.reducedMotion = String(accessibility.reducedMotion);
+    root.dataset.highContrast = String(accessibility.highContrast);
+    root.dataset.largePrint = String(accessibility.largePrint);
+    root.dataset.leftHanded = String(leftHanded);
+  }, [accessibility, leftHanded]);
+
+  useEffect(() => {
+    useMissionStore.getState().checkResets();
+  }, []);
+
+  return (
+  <MotionConfig reducedMotion={accessibility.reducedMotion ? 'always' : 'user'}>
   <BrowserRouter>
     <Suspense fallback={<LoadingFallback />}>
       <Routes>
@@ -39,6 +60,7 @@ export const App: React.FC = () => (
         <Route path="/lobby" element={<LobbyPage />} />
         <Route path="/modes" element={<ModesPage />} />
         <Route path="/game" element={<GamePage />} />
+        <Route path="/freecell" element={<FreeCellPage />} />
         <Route path="/daily-challenge" element={<DailyChallengePage />} />
         <Route path="/journey" element={<JourneyPage />} />
         <Route path="/missions" element={<MissionsPage />} />
@@ -54,4 +76,6 @@ export const App: React.FC = () => (
       </Routes>
     </Suspense>
   </BrowserRouter>
-);
+  </MotionConfig>
+  );
+};

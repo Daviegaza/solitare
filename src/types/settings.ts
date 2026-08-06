@@ -14,6 +14,7 @@ export interface GameSettings {
   showAvailableHints: boolean;
   drawAnimationSpeed: 'slow' | 'normal' | 'fast';
   cardMovementSpeed: 'slow' | 'normal' | 'fast';
+  winnableDeals: boolean;
 }
 
 export interface AudioSettings {
@@ -29,6 +30,7 @@ export interface AccessibilitySettings {
   reducedMotion: boolean;
   hapticFeedback: boolean;
   screenReaderSupport: boolean;
+  fourColorDeck: boolean;
 }
 
 export interface AppSettings {
@@ -54,6 +56,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
     showAvailableHints: true,
     drawAnimationSpeed: 'normal',
     cardMovementSpeed: 'normal',
+    winnableDeals: true,
   },
   audio: {
     musicVolume: 0.5,
@@ -67,6 +70,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
     reducedMotion: false,
     hapticFeedback: true,
     screenReaderSupport: false,
+    fourColorDeck: false,
   },
   language: 'en',
   notifications: true,

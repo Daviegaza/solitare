@@ -20,6 +20,7 @@ export interface PlayerStats {
   bestStreak: number;
   bestTime: number | null;
   averageTime: number;
+  bestScore: number | null;
   lowestMoves: number | null;
   averageMoves: number;
   drawOneWins: number;
@@ -31,6 +32,8 @@ export interface PlayerStats {
   totalScore: number;
   winHistory: WinRecord[];
   scoreHistory: ScoreRecord[];
+  dailyStreak: number;
+  lastPlayedDate: string | null;
 }
 
 export interface WinRecord {

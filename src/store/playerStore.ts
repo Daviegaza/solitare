@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import type { PlayerProfile, PlayerStats, WinRecord } from '@/types';
 import { loadFromStorage, saveToStorage } from '@/engine/persistence/storage';
+import { getLocalDateStr } from '@/utils/date';
 
 const PLAYER_KEY = 'solitaire_player';
 const STATS_KEY = 'solitaire_stats';
@@ -30,6 +31,7 @@ function defaultStats(): PlayerStats {
     bestStreak: 0,
     bestTime: null,
     averageTime: 0,
+    bestScore: null,
     lowestMoves: null,
     averageMoves: 0,
     drawOneWins: 0,
@@ -41,7 +43,15 @@ function defaultStats(): PlayerStats {
     totalScore: 0,
     winHistory: [],
     scoreHistory: [],
+    dailyStreak: 0,
+    lastPlayedDate: null,
   };
+}
+
+/** Days between two YYYY-MM-DD date strings. */
+function daysBetween(a: string, b: string): number {
+  const msPerDay = 86_400_000;
+  return Math.round((Date.parse(b) - Date.parse(a)) / msPerDay);
 }
 
 export interface PlayerStore {
@@ -52,8 +62,15 @@ export interface PlayerStore {
   addXP: (amount: number) => void;
   addCoins: (amount: number) => void;
   addGems: (amount: number) => void;
-  recordWin: (mode: string, time: number, moves: number, score: number) => void;
+  recordWin: (mode: string, time: number, moves: number, score: number) => {
+    newBestScore: boolean;
+    newBestTime: boolean;
+    newLowestMoves: boolean;
+  };
   recordGame: (won: boolean, mode: string, time: number, moves: number, score: number) => void;
+  /** Forgiving daily-play streak: counts a calendar day as kept the moment the
+   *  player opens a game, win or lose. Idempotent — safe to call on every mount. */
+  recordDailyActivity: () => number;
   spendCoins: (amount: number) => boolean;
   spendGems: (amount: number) => boolean;
   resetProfile: () => void;
@@ -107,6 +124,10 @@ export const usePlayerStore = create<PlayerStore>((set, get) => ({
   recordWin: (mode, time, moves, score) => {
     const state = get();
     const stats = { ...state.stats };
+    const prevBestScore = stats.bestScore ?? null;
+    const newBestScore = prevBestScore === null || score > prevBestScore;
+    const newBestTime = stats.bestTime === null || time < stats.bestTime;
+    const newLowestMoves = stats.lowestMoves === null || moves < stats.lowestMoves;
     stats.gamesPlayed++;
     stats.gamesWon++;
     stats.winRate = Math.round((stats.gamesWon / stats.gamesPlayed) * 100);
@@ -116,21 +137,24 @@ export const usePlayerStore = create<PlayerStore>((set, get) => ({
     stats.averageTime = Math.round(
       (stats.averageTime * (stats.gamesWon - 1) + time) / stats.gamesWon
     );
+    stats.bestScore = prevBestScore === null ? score : Math.max(prevBestScore, score);
     stats.lowestMoves = stats.lowestMoves === null ? moves : Math.min(stats.lowestMoves, moves);
     stats.averageMoves = Math.round(
       (stats.averageMoves * (stats.gamesWon - 1) + moves) / stats.gamesWon
     );
     stats.totalScore += score;
 
-    const today = new Date().toISOString().split('T')[0];
+    const today = getLocalDateStr();
     stats.winHistory.push({ date: today, mode, time, moves, score });
     stats.scoreHistory.push({ date: today, score, mode });
 
     if (mode.includes('draw-three')) stats.drawThreeWins++;
     else if (mode.includes('draw-one') || mode === 'classic-draw-one') stats.drawOneWins++;
+    if (mode === 'daily-challenge') stats.dailyChallengesCompleted++;
 
     saveToStorage(STATS_KEY, stats);
     set({ stats });
+    return { newBestScore, newBestTime, newLowestMoves };
   },
 
   recordGame: (won, mode, time, moves, score) => {
@@ -143,6 +167,22 @@ export const usePlayerStore = create<PlayerStore>((set, get) => ({
 
     saveToStorage(STATS_KEY, stats);
     set({ stats });
+  },
+
+  recordDailyActivity: () => {
+    const state = get();
+    const today = getLocalDateStr();
+    const { lastPlayedDate, dailyStreak } = state.stats;
+
+    if (lastPlayedDate === today) return dailyStreak;
+
+    const gap = lastPlayedDate ? daysBetween(lastPlayedDate, today) : null;
+    const newStreak = gap === 1 ? dailyStreak + 1 : 1;
+
+    const stats = { ...state.stats, dailyStreak: newStreak, lastPlayedDate: today };
+    saveToStorage(STATS_KEY, stats);
+    set({ stats });
+    return newStreak;
   },
 
   spendCoins: (amount) => {

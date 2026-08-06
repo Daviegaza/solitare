@@ -1,5 +1,6 @@
 export * from './deck/create';
 export * from './deal/dealer';
+export * from './deal/winnable';
 export * from './rules/validation';
 export * from './moves/executor';
 export * from './hints/finder';

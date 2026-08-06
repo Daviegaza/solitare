@@ -1,5 +1,6 @@
 import type { DailyChallenge, Difficulty } from '@/types';
 import { DAILY_CHALLENGES_TEMPLATES } from '@/data/content';
+import { getLocalDateStr } from '@/utils/date';
 
 /** Generate a deterministic seed for a given date string YYYY-MM-DD */
 export function getDailySeed(dateStr: string): string {
@@ -8,8 +9,7 @@ export function getDailySeed(dateStr: string): string {
 
 /** Get today's date as YYYY-MM-DD */
 export function getTodayStr(): string {
-  const now = new Date();
-  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  return getLocalDateStr();
 }
 
 /** Generate the daily challenge for a given date */

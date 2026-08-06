@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -42,13 +42,7 @@ export const LobbyPage: React.FC = () => {
   const loadSavedGame = useGameStore((state) => state.loadSavedGame);
   const startNewGame = useGameStore((state) => state.startNewGame);
   const savedGameAvailable = hasSavedGame();
-
-  useEffect(() => {
-    if (!rewardStore.canClaim()) return;
-    const reward = rewardStore.claimToday();
-    if (reward?.reward.coins) usePlayerStore.getState().addCoins(reward.reward.coins);
-    if (reward?.reward.gems) usePlayerStore.getState().addGems(reward.reward.gems);
-  }, []);
+  const rewardAvailable = rewardStore.canClaim();
 
   const launchGame = (mode: GameMode, drawMode: DrawMode) => {
     startNewGame(mode, drawMode);
@@ -61,7 +55,7 @@ export const LobbyPage: React.FC = () => {
 
   const xpGoal = Math.floor(100 * profile.level * (1 + (profile.level - 1) * 0.15));
   const xpPercent = profile.level >= 50 ? 100 : Math.min(100, (profile.xp / xpGoal) * 100);
-  const claimedDays = rewardStore.rewards.filter((reward) => reward.claimed).length;
+  const dailyStreak = Math.max(stats.dailyStreak, 1);
   const winsTowardChest = Math.min(stats.gamesWon, 20);
   const challengeProgress = (winsTowardChest / 20) * 100;
 
@@ -208,22 +202,29 @@ export const LobbyPage: React.FC = () => {
           <article className={styles.progressCard}>
             <div className={styles.progressTitle}>
               <span><Flame size={20} /> Daily streak</span>
-              <strong>{claimedDays || 1} day{claimedDays === 1 ? '' : 's'}</strong>
+              <strong>{dailyStreak} day{dailyStreak === 1 ? '' : 's'}</strong>
             </div>
             <div className={styles.weekRow}>
               {WEEKDAYS.map((day, index) => (
                 <div key={`${day}-${index}`}>
                   <span>{day}</span>
-                  <i className={index < Math.max(claimedDays, 1) ? styles.dayComplete : ''}>
-                    {index < Math.max(claimedDays, 1) ? '✓' : index + 1}
+                  <i className={index < dailyStreak ? styles.dayComplete : ''}>
+                    {index < dailyStreak ? '✓' : index + 1}
                   </i>
                 </div>
               ))}
             </div>
-            <div className={styles.cardNote}>
-              <span className={styles.rewardChest}><Gift size={27} /></span>
-              <p><strong>Keep the crown.</strong><br />Return tomorrow for a richer reward.</p>
-            </div>
+            {rewardAvailable ? (
+              <button className={styles.cardNote} onClick={() => navigate('/rewards')}>
+                <span className={`${styles.rewardChest} ${styles.rewardChestPulse}`}><Gift size={27} /></span>
+                <p><strong>Your daily reward is ready.</strong><br />Tap to claim it.</p>
+              </button>
+            ) : (
+              <div className={styles.cardNote}>
+                <span className={styles.rewardChest}><Gift size={27} /></span>
+                <p><strong>Keep the crown.</strong><br />Return tomorrow for a richer reward.</p>
+              </div>
+            )}
           </article>
 
           <article className={styles.progressCard}>

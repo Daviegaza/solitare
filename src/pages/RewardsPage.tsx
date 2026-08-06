@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Gift, Check } from 'lucide-react';
 import { useRewardStore } from '@/store/rewardStore';
 import { usePlayerStore } from '@/store';
+import { getLocalDateStr } from '@/utils/date';
 import { BottomNav } from '@/components/common/BottomNav';
 import styles from './RewardsPage.module.css';
 
@@ -19,7 +20,7 @@ export const RewardsPage: React.FC = () => {
     }
   };
 
-  const today = new Date().toISOString().split('T')[0];
+  const today = getLocalDateStr();
   const claimedToday = lastClaimedAt === today;
 
   return (

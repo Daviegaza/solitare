@@ -22,6 +22,8 @@ export const WinModal: React.FC<Props> = ({
   score,
   time,
   moves,
+  bestScore,
+  bestTime,
   xpEarned,
   coinsEarned,
   isNewBestScore,
@@ -62,6 +64,14 @@ export const WinModal: React.FC<Props> = ({
           <Star size={16} /><span className={styles.statNumber}>{moves}</span><span className={styles.statName}>Moves</span>
         </div>
       </div>
+
+      {(bestScore !== null || bestTime !== null) && (
+        <p className={styles.bestLine}>
+          {bestScore !== null && <span>Best score {bestScore.toLocaleString()}</span>}
+          {bestScore !== null && bestTime !== null && <span aria-hidden="true"> · </span>}
+          {bestTime !== null && <span>Best time {bestTime}</span>}
+        </p>
+      )}
 
       <div className={styles.rewardsRow}>
         <div className={styles.rewardBadge}><Star size={14} /><span>+{xpEarned} XP</span></div>

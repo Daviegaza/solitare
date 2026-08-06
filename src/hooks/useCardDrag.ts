@@ -1,134 +1,166 @@
-import { useRef, useCallback, useState } from 'react';
-import type { MoveSource, PileType } from '@/types';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import type { MoveDestination, MoveSource } from '@/types';
 
-interface DragState {
-  isDragging: boolean;
-  source: MoveSource | null;
-  cards: string[];
-  startX: number;
-  startY: number;
-  currentX: number;
-  currentY: number;
+const DRAG_THRESHOLD_PX = 7;
+
+export interface ActiveDrag {
+  source: MoveSource;
+  cardIds: string[];
+  /** Pointer position (viewport coords) */
+  x: number;
+  y: number;
+  /** Grab offset inside the pressed card */
   offsetX: number;
   offsetY: number;
+  /** Size of the pressed card, so the ghost matches */
+  width: number;
+  height: number;
 }
 
-interface UseCardDragOptions {
-  onMoveStart?: (source: MoveSource) => void;
-  onMoveEnd?: (source: MoveSource, targetPile: PileType, targetIndex: number) => void;
+interface PendingPress {
+  source: MoveSource;
+  cardIds: string[];
+  startX: number;
+  startY: number;
+  offsetX: number;
+  offsetY: number;
+  width: number;
+  height: number;
+}
+
+interface Options {
+  /** Fired when the press ends without crossing the drag threshold. */
+  onTap: (source: MoveSource) => void;
+  /** Fired when a drag ends over a drop target (element with data-pile attributes). */
+  onDrop: (source: MoveSource, destination: MoveDestination) => void;
+  /** Fired when a drag ends over nothing droppable. */
+  onDragCancel?: () => void;
   enabled?: boolean;
 }
 
-export function useCardDrag(options: UseCardDragOptions = {}) {
-  const { onMoveStart, onMoveEnd, enabled = true } = options;
-  const [dragState, setDragState] = useState<DragState>({
-    isDragging: false,
-    source: null,
-    cards: [],
-    startX: 0,
-    startY: 0,
-    currentX: 0,
-    currentY: 0,
-    offsetX: 0,
-    offsetY: 0,
-  });
-  const dragRef = useRef<DragState>(dragState);
-  dragRef.current = dragState;
+/** Press-and-drag with a movement threshold: short presses fall through to
+ *  onTap so tap-to-move keeps working, longer moves become a real drag. */
+export function useCardDrag({ onTap, onDrop, onDragCancel, enabled = true }: Options) {
+  const [drag, setDrag] = useState<ActiveDrag | null>(null);
+  const pendingRef = useRef<PendingPress | null>(null);
+  const dragRef = useRef<ActiveDrag | null>(null);
+  dragRef.current = drag;
+  // Real browsers fire pointerup then click for the same gesture; this flag lets
+  // the click fallback (below) know the tap/drop was already resolved by pointerup.
+  const resolvedByPointerRef = useRef(false);
 
-  const handlePointerDown = useCallback(
-    (e: React.PointerEvent, source: MoveSource, cardIds: string[]) => {
-      if (!enabled) return;
-      e.preventDefault();
-      e.stopPropagation();
+  const handlersRef = useRef({ onTap, onDrop, onDragCancel });
+  handlersRef.current = { onTap, onDrop, onDragCancel };
 
-      const rect = (e.target as HTMLElement).getBoundingClientRect();
-      const newState: DragState = {
-        isDragging: true,
-        source,
-        cards: cardIds,
-        startX: e.clientX,
-        startY: e.clientY,
-        currentX: e.clientX,
-        currentY: e.clientY,
-        offsetX: e.clientX - rect.left,
-        offsetY: e.clientY - rect.top,
-      };
-      setDragState(newState);
-
-      onMoveStart?.(source);
-
-      // Set pointer capture on the target element
-      (e.target as HTMLElement).setPointerCapture(e.pointerId);
-    },
-    [enabled, onMoveStart]
-  );
-
-  const handlePointerMove = useCallback(
-    (e: React.PointerEvent) => {
-      if (!dragRef.current.isDragging) return;
-      setDragState((prev) => ({
-        ...prev,
-        currentX: e.clientX,
-        currentY: e.clientY,
-      }));
-    },
-    []
-  );
-
-  const handlePointerUp = useCallback(
-    (e: React.PointerEvent) => {
-      if (!dragRef.current.isDragging) return;
-
-      const state = dragRef.current;
-
-      // Determine drop target by element at pointer position
-      const targetEl = document.elementFromPoint(state.currentX, state.currentY);
-      if (targetEl) {
-        const pile = targetEl.closest('[data-pile]');
-        if (pile) {
-          const pileType = pile.getAttribute('data-pile-type') as PileType;
-          const pileIndex = parseInt(pile.getAttribute('data-pile-index') || '0', 10);
-          if (pileType && !isNaN(pileIndex) && state.source) {
-            onMoveEnd?.(state.source, pileType, pileIndex);
-          }
-        }
-      }
-
-      setDragState({
-        isDragging: false,
-        source: null,
-        cards: [],
-        startX: 0,
-        startY: 0,
-        currentX: 0,
-        currentY: 0,
-        offsetX: 0,
-        offsetY: 0,
-      });
-    },
-    [onMoveEnd]
-  );
-
-  const cancelDrag = useCallback(() => {
-    setDragState({
-      isDragging: false,
-      source: null,
-      cards: [],
-      startX: 0,
-      startY: 0,
-      currentX: 0,
-      currentY: 0,
-      offsetX: 0,
-      offsetY: 0,
-    });
+  const endPress = useCallback(() => {
+    pendingRef.current = null;
+    setDrag(null);
   }, []);
 
-  return {
-    dragState,
-    isDragging: dragState.isDragging,
-    handlePointerDown,
-    handlePointerMove,
-    handlePointerUp,
-    cancelDrag,
-  };
+  useEffect(() => {
+    if (!enabled) return;
+
+    const handleMove = (event: PointerEvent) => {
+      const pending = pendingRef.current;
+      if (!pending) return;
+
+      if (!dragRef.current) {
+        const dist = Math.hypot(event.clientX - pending.startX, event.clientY - pending.startY);
+        if (dist < DRAG_THRESHOLD_PX) return;
+        setDrag({
+          source: pending.source,
+          cardIds: pending.cardIds,
+          x: event.clientX,
+          y: event.clientY,
+          offsetX: pending.offsetX,
+          offsetY: pending.offsetY,
+          width: pending.width,
+          height: pending.height,
+        });
+        return;
+      }
+
+      setDrag((prev) => (prev ? { ...prev, x: event.clientX, y: event.clientY } : prev));
+    };
+
+    const handleUp = (event: PointerEvent) => {
+      const pending = pendingRef.current;
+      if (!pending) return;
+
+      resolvedByPointerRef.current = true;
+
+      const active = dragRef.current;
+      if (!active) {
+        endPress();
+        handlersRef.current.onTap(pending.source);
+        return;
+      }
+
+      const target = document.elementFromPoint(event.clientX, event.clientY);
+      const pile = target?.closest('[data-pile-type]');
+      endPress();
+
+      if (pile) {
+        const type = pile.getAttribute('data-pile-type') as MoveDestination['type'];
+        const index = Number(pile.getAttribute('data-pile-index') ?? '0');
+        if (type && !Number.isNaN(index)) {
+          handlersRef.current.onDrop(active.source, { type, index });
+          return;
+        }
+      }
+      handlersRef.current.onDragCancel?.();
+    };
+
+    const handleCancel = () => {
+      const wasDragging = Boolean(dragRef.current);
+      endPress();
+      if (wasDragging) handlersRef.current.onDragCancel?.();
+    };
+
+    window.addEventListener('pointermove', handleMove);
+    window.addEventListener('pointerup', handleUp);
+    window.addEventListener('pointercancel', handleCancel);
+    return () => {
+      window.removeEventListener('pointermove', handleMove);
+      window.removeEventListener('pointerup', handleUp);
+      window.removeEventListener('pointercancel', handleCancel);
+    };
+  }, [enabled, endPress]);
+
+  /** Call from a card's onPointerDown to begin a potential tap or drag. */
+  const startPress = useCallback(
+    (event: React.PointerEvent, source: MoveSource, cardIds: string[]) => {
+      if (!enabled) {
+        return;
+      }
+      resolvedByPointerRef.current = false;
+      const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
+      pendingRef.current = {
+        source,
+        cardIds,
+        startX: event.clientX,
+        startY: event.clientY,
+        offsetX: event.clientX - rect.left,
+        offsetY: event.clientY - rect.top,
+        width: rect.width,
+        height: rect.height,
+      };
+    },
+    [enabled],
+  );
+
+  /** Call from a card's onClick as a fallback for input methods (and test harnesses)
+   *  that fire click without a matching pointerup — a no-op if pointerup already resolved it. */
+  const resolveClick = useCallback((source: MoveSource) => {
+    if (resolvedByPointerRef.current) {
+      resolvedByPointerRef.current = false;
+      return;
+    }
+    const pending = pendingRef.current;
+    if (!pending || dragRef.current) return;
+    endPress();
+    handlersRef.current.onTap(source);
+  }, [endPress]);
+
+  return { drag, isDragging: drag !== null, startPress, resolveClick, cancelDrag: endPress };
 }

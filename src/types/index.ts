@@ -4,3 +4,4 @@ export * from './challenges';
 export * from './shop';
 export * from './social';
 export * from './settings';
+export * from './freecell';

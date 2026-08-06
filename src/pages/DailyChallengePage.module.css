@@ -44,3 +44,5 @@
 }
 .calToday { background: rgba(255,215,0,0.2); color: #ffd700; font-weight: 700; }
 .calPast { color: #4ade80; }
+.calCompleted { background: rgba(74,222,128,0.16); color: #4ade80; }
+.calCompleted.calToday { background: rgba(255,215,0,0.28); color: #ffd700; }

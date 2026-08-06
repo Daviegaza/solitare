@@ -14,8 +14,21 @@ export interface SettingsStore {
   resetSettings: () => void;
 }
 
+/** Backfills fields added to a settings section after a player's save already
+ *  existed, so new toggles get their default instead of `undefined`. */
+function loadSettings(): AppSettings {
+  const saved = loadFromStorage<Partial<AppSettings>>(SETTINGS_KEY, {});
+  return {
+    ...DEFAULT_SETTINGS,
+    ...saved,
+    game: { ...DEFAULT_SETTINGS.game, ...saved.game },
+    audio: { ...DEFAULT_SETTINGS.audio, ...saved.audio },
+    accessibility: { ...DEFAULT_SETTINGS.accessibility, ...saved.accessibility },
+  };
+}
+
 export const useSettingsStore = create<SettingsStore>((set, get) => ({
-  settings: loadFromStorage(SETTINGS_KEY, DEFAULT_SETTINGS),
+  settings: loadSettings(),
 
   updateGameSettings: (partial) => {
     const settings = {

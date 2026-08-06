@@ -83,3 +83,23 @@ a:focus-visible {
     transition-duration: .01ms !important;
   }
 }
+
+:root[data-reduced-motion="true"] *,
+:root[data-reduced-motion="true"] *::before,
+:root[data-reduced-motion="true"] *::after {
+  scroll-behavior: auto !important;
+  animation-duration: .01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: .01ms !important;
+}
+
+:root[data-high-contrast="true"] {
+  --color-border: rgba(255, 255, 255, .55);
+  --color-text-secondary: rgba(255, 255, 255, .97);
+  --color-accent: #ffcf4d;
+}
+
+:root[data-large-print="true"] {
+  font-size: 18px;
+}
+

@@ -81,6 +81,22 @@
   transition: background .2s ease, box-shadow .2s ease;
 }
 .validTarget { background: rgba(116, 237, 91, .1); box-shadow: 0 0 0 1px rgba(146, 255, 105, .3); }
+.validPile { border-radius: 9px; background: rgba(116, 237, 91, .12); box-shadow: 0 0 0 2px rgba(146, 255, 105, .38); }
+.hintTarget { animation: hintTargetPulse 1.25s ease-in-out infinite; border-radius: 9px; }
+
+.wasteFan { position: relative; }
+
+.dragLayer {
+  position: fixed;
+  z-index: 900;
+  pointer-events: none;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .45));
+}
+
+@keyframes hintTargetPulse {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(141, 242, 106, .45); }
+  50% { box-shadow: 0 0 0 4px rgba(213, 255, 126, .75); }
+}
 .columnCards { position: relative; }
 .tableauCard { position: absolute; left: 50%; transform: translateX(-50%); }
 
